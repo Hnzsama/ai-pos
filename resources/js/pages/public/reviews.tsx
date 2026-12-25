@@ -17,7 +17,6 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import PublicLayout from '@/layouts/public-layout';
 import { register } from '@/routes';
@@ -269,7 +268,7 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
                     </div>
 
                     {/* Rating Summary & Breakdown */}
-                    <Card className="mx-auto max-w-4xl gap-0 border-border/80 bg-card/95 py-0 shadow-sm backdrop-blur-sm">
+                    <Card className="mx-auto max-w-4xl gap-0 border-border/80 bg-card py-0 shadow-none">
                         <CardContent className="grid gap-6 p-6 md:grid-cols-12 md:items-center md:p-8">
                             <div className="flex flex-col items-center justify-center gap-2 text-center md:col-span-4 md:border-r md:pr-6">
                                 <p className="text-5xl font-bold tracking-tight text-foreground">
@@ -312,15 +311,26 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
             <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:space-y-14 sm:px-6 sm:py-16">
                 {/* Impact Metrics */}
                 <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-                    {stats.map((item) => {
+                    {stats.map((item, idx) => {
                         const Icon = item.icon;
+                        const isFirst = idx === 0;
                         return (
                             <Card
                                 key={item.label}
-                                className="gap-0 bg-card py-0 shadow-none transition-colors hover:border-primary/40"
+                                className={`gap-0 py-0 shadow-none transition-colors ${
+                                    isFirst
+                                        ? 'border-primary/35 bg-primary/5 hover:border-primary/60'
+                                        : 'bg-card hover:border-primary/40'
+                                }`}
                             >
                                 <CardContent className="flex flex-col items-center gap-1.5 p-5 text-center">
-                                    <div className="mb-1 flex size-10 items-center justify-center rounded-xl bg-primary/12 text-primary">
+                                    <div
+                                        className={`mb-1 flex size-10 items-center justify-center rounded-xl ${
+                                            isFirst
+                                                ? 'bg-primary text-primary-foreground shadow-sm'
+                                                : 'bg-primary/12 text-primary'
+                                        }`}
+                                    >
                                         <Icon className="size-4.5" />
                                     </div>
                                     <p className="text-2xl font-bold tracking-tight sm:text-3xl">
@@ -335,7 +345,7 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
 
                 {/* Featured Story */}
                 <section>
-                    <Card className="gap-0 overflow-hidden border-primary/25 bg-gradient-to-br from-primary/5 via-card to-card py-0">
+                    <Card className="gap-0 overflow-hidden border-primary/35 bg-primary/5 py-0 shadow-none">
                         <CardContent className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
                             <div className="space-y-4 lg:col-span-8">
                                 <div className="flex flex-wrap items-center gap-2">
@@ -421,56 +431,56 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
 
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {filteredReviews.map((t, idx) => (
-                            <Card
-                                key={t.name}
-                                className={`flex flex-col gap-0 py-0 shadow-none transition-colors hover:border-primary/40 ${
-                                    idx === 0 ? 'border-primary/30 bg-primary/5' : 'bg-card'
-                                }`}
-                            >
-                                <CardHeader className="space-y-3 p-5 pb-3">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <Stars rating={t.rating} />
-                                        <span className="text-[11px] text-muted-foreground">{t.date}</span>
-                                    </div>
-                                    <div className="flex flex-wrap items-center gap-1.5">
-                                        <Badge
-                                            variant="secondary"
-                                            className="bg-primary/10 text-[11px] font-medium text-primary"
-                                        >
-                                            {t.highlight}
-                                        </Badge>
-                                        <Badge variant="outline" className="text-[10px]">
-                                            {t.plan}
-                                        </Badge>
-                                    </div>
-                                </CardHeader>
+                                <Card
+                                    key={t.name}
+                                    className={`flex flex-col gap-0 overflow-hidden py-0 shadow-none transition-colors hover:border-primary/40 ${
+                                        idx === 0 ? 'border-primary/35 bg-primary/5' : 'bg-card'
+                                    }`}
+                                >
+                                    <CardHeader className="space-y-3 p-5 pb-3">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <Stars rating={t.rating} />
+                                            <span className="text-[11px] text-muted-foreground">{t.date}</span>
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                            <Badge
+                                                variant="secondary"
+                                                className="rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary"
+                                            >
+                                                {t.highlight}
+                                            </Badge>
+                                            <Badge
+                                                variant="outline"
+                                                className="rounded-md bg-background/70 px-2 py-0.5 text-[10px]"
+                                            >
+                                                {t.plan}
+                                            </Badge>
+                                        </div>
+                                    </CardHeader>
 
-                                <CardContent className="flex flex-1 flex-col justify-between gap-5 px-5 pb-5">
-                                    <p className="text-sm leading-relaxed text-foreground/90">
-                                        &ldquo;{t.quote}&rdquo;
-                                    </p>
+                                    <CardContent className="flex-1 px-5 pb-4">
+                                        <p className="text-sm leading-relaxed text-foreground/90">
+                                            &ldquo;{t.quote}&rdquo;
+                                        </p>
+                                    </CardContent>
 
-                                    <div className="space-y-3">
-                                        <Separator />
-                                        <div className="flex items-center gap-3">
-                                            <Avatar className="size-9 border">
-                                                <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
-                                                    {t.initials}
-                                                </AvatarFallback>
-                                            </Avatar>
-                                            <div className="min-w-0 flex-1">
-                                                <p className="flex items-center gap-1 truncate text-sm font-semibold">
-                                                    {t.name}
-                                                    <BadgeCheck className="size-3.5 shrink-0 text-primary" />
-                                                </p>
-                                                <p className="truncate text-xs text-muted-foreground">
-                                                    {t.business} • {t.city}
-                                                </p>
-                                            </div>
+                                    <div className="flex items-center gap-3 border-t bg-muted/20 px-5 py-3.5">
+                                        <Avatar className="size-9 border border-primary/15">
+                                            <AvatarFallback className="bg-primary/12 text-xs font-semibold text-primary">
+                                                {t.initials}
+                                            </AvatarFallback>
+                                        </Avatar>
+                                        <div className="min-w-0 flex-1">
+                                            <p className="flex items-center gap-1 truncate text-sm font-semibold">
+                                                {t.name}
+                                                <BadgeCheck className="size-3.5 shrink-0 text-primary" />
+                                            </p>
+                                            <p className="truncate text-xs text-muted-foreground">
+                                                {t.business} • {t.city}
+                                            </p>
                                         </div>
                                     </div>
-                                </CardContent>
-                            </Card>
+                                </Card>
                         ))}
                     </div>
                 </section>
