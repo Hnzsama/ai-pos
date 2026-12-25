@@ -192,10 +192,10 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                             return (
                                 <Card
                                     key={info.key}
-                                    className="group gap-0 bg-gradient-to-b from-card to-muted/20 py-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                                    className="group gap-0 overflow-hidden bg-background py-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                                 >
                                     <CardContent className="flex items-start gap-3.5 p-5">
-                                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-primary/15">
+                                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
                                             <Icon className="size-5" />
                                         </div>
                                         <div className="min-w-0 flex-1 space-y-0.5">
@@ -230,15 +230,22 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                     </div>
 
                     {/* Contact Form */}
-                    <Card className="lg:col-span-7">
-                        <CardHeader>
-                            <CardTitle className="text-xl">Kirim Pesan Langsung</CardTitle>
-                            <CardDescription>
-                                Isi formulir singkat di bawah — pesan Anda akan langsung terbuka di WhatsApp agar mendapat respon lebih cepat.
-                            </CardDescription>
+                    <Card className="gap-0 overflow-hidden bg-background py-0 lg:col-span-7">
+                        <CardHeader className="border-b bg-muted/40 px-6 py-5">
+                            <div className="flex items-center gap-3">
+                                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
+                                    <Send className="size-4.5" />
+                                </div>
+                                <div>
+                                    <CardTitle className="text-lg">Kirim Pesan Langsung</CardTitle>
+                                    <CardDescription className="text-xs sm:text-sm">
+                                        Pesan akan langsung terbuka di WhatsApp agar mendapat respon lebih cepat.
+                                    </CardDescription>
+                                </div>
+                            </div>
                         </CardHeader>
-                        <CardContent>
-                            <form onSubmit={handleSubmit} className="space-y-4">
+                        <form onSubmit={handleSubmit}>
+                            <CardContent className="space-y-4 p-6">
                                 <div className="grid gap-4 sm:grid-cols-2">
                                     <div className="space-y-2">
                                         <Label htmlFor="contact-name">Nama Lengkap</Label>
@@ -247,7 +254,7 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                                             value={name}
                                             onChange={(e) => setName(e.target.value)}
                                             placeholder="Contoh: Budi Santoso"
-                                            className="h-10 rounded-xl"
+                                            className="h-10 rounded-xl bg-muted/25"
                                             required
                                         />
                                     </div>
@@ -259,7 +266,7 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
                                             placeholder="budi@tokosaya.id"
-                                            className="h-10 rounded-xl"
+                                            className="h-10 rounded-xl bg-muted/25"
                                         />
                                     </div>
                                 </div>
@@ -267,7 +274,7 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                                 <div className="space-y-2">
                                     <Label htmlFor="contact-role">Jenis Kebutuhan / Peran</Label>
                                     <Select value={role} onValueChange={setRole}>
-                                        <SelectTrigger id="contact-role" className="h-10 rounded-xl">
+                                        <SelectTrigger id="contact-role" className="h-10 rounded-xl bg-muted/25">
                                             <SelectValue placeholder="Pilih peran" />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -287,23 +294,23 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                                         value={message}
                                         onChange={(e) => setMessage(e.target.value)}
                                         placeholder="Ceritakan kebutuhan toko/supplier Anda atau pertanyaan yang ingin diajukan..."
-                                        className="rounded-xl"
+                                        className="rounded-xl bg-muted/25"
                                         rows={5}
                                         required
                                     />
                                 </div>
+                            </CardContent>
 
-                                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                                    <Button asChild variant="ghost" size="sm">
-                                        <Link href="/panduan">Lihat Panduan Terlebih Dahulu</Link>
-                                    </Button>
-                                    <Button type="submit" className="h-11 rounded-xl px-6 font-semibold">
-                                        <Send className="mr-1.5 size-4" />
-                                        Kirim via WhatsApp
-                                    </Button>
-                                </div>
-                            </form>
-                        </CardContent>
+                            <div className="flex flex-wrap items-center justify-between gap-3 border-t bg-muted/20 px-6 py-4">
+                                <Button asChild variant="ghost" size="sm">
+                                    <Link href="/panduan">Lihat Panduan Terlebih Dahulu</Link>
+                                </Button>
+                                <Button type="submit" className="h-10 rounded-xl px-6 font-semibold shadow-sm">
+                                    <Send className="mr-1.5 size-4" />
+                                    Kirim via WhatsApp
+                                </Button>
+                            </div>
+                        </form>
                     </Card>
                 </div>
 
@@ -317,7 +324,7 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                             const Icon = item.icon;
                             return (
                                 <Link key={item.href} href={item.href} className="group block">
-                                    <Card className="h-full gap-0 bg-gradient-to-b from-card to-muted/20 py-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/50 group-hover:shadow-md">
+                                    <Card className="h-full gap-0 bg-background py-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/50 group-hover:shadow-md">
                                         <CardContent className="space-y-2.5 p-5">
                                             <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-primary/15">
                                                 <Icon className="size-4.5" />

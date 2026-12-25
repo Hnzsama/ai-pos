@@ -104,10 +104,10 @@ export default function PublicLayout({
                 </div>
             </header>
 
-            <main>{children}</main>
+            <main className="bg-muted/35">{children}</main>
 
             {/* Footer */}
-            <footer className="mt-16 border-t bg-muted/20">
+            <footer className="border-t bg-background">
                 <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
                     <div className="grid grid-cols-2 gap-8 md:grid-cols-12 md:gap-10">
                         <div className="col-span-2 space-y-4 md:col-span-5">
