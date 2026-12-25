@@ -1,11 +1,18 @@
 import { Head, Link } from '@inertiajs/react';
+import type { LucideIcon } from 'lucide-react';
 import {
     ArrowRight,
     BookOpen,
+    Camera,
+    CreditCard,
     Crown,
     HelpCircle,
     MessageCircle,
+    Package,
     Search,
+    ShieldCheck,
+    Store,
+    Truck,
     X,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -19,7 +26,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Separator } from '@/components/ui/separator';
 import PublicLayout from '@/layouts/public-layout';
 import { cn } from '@/lib/utils';
 
@@ -140,9 +146,19 @@ const quickLinks = [
     },
 ];
 
+const categoryIcons: Record<FaqItem['category'], LucideIcon> = {
+    Umum: Store,
+    'AI Camera': Camera,
+    Pembayaran: CreditCard,
+    'Stok & PO': Package,
+    Supplier: Truck,
+    Keamanan: ShieldCheck,
+};
+
 export default function FaqPage({ canonicalUrl }: { canonicalUrl?: string }) {
     const [query, setQuery] = useState('');
     const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('Semua');
+    const [openItems, setOpenItems] = useState<string[]>([]);
 
     const countByCategory = useMemo(() => {
         const counts: Record<string, number> = { Semua: faqs.length };
@@ -229,42 +245,65 @@ export default function FaqPage({ canonicalUrl }: { canonicalUrl?: string }) {
             </section>
 
             <div className="mx-auto max-w-4xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
-                {/* Category Filter Pills */}
-                <div className="flex flex-wrap items-center justify-center gap-2">
-                    {categories.map((cat) => {
-                        const active = selectedCategory === cat;
-                        return (
-                            <Button
-                                key={cat}
-                                type="button"
-                                variant={active ? 'default' : 'outline'}
-                                size="sm"
-                                onClick={() => setSelectedCategory(cat)}
-                                className={cn(
-                                    'h-9 rounded-full px-3.5 text-xs font-medium',
-                                    !active && 'text-muted-foreground hover:text-foreground',
-                                )}
-                            >
-                                {cat}
-                                <span
+                {/* Category Filter Pills + Expand/Collapse */}
+                <div className="flex flex-col items-center gap-3">
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                        {categories.map((cat) => {
+                            const active = selectedCategory === cat;
+                            return (
+                                <Button
+                                    key={cat}
+                                    type="button"
+                                    variant={active ? 'default' : 'outline'}
+                                    size="sm"
+                                    onClick={() => {
+                                        setSelectedCategory(cat);
+                                        setOpenItems([]);
+                                    }}
                                     className={cn(
-                                        'ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] tabular-nums',
-                                        active
-                                            ? 'bg-primary-foreground/20 text-primary-foreground'
-                                            : 'bg-muted text-muted-foreground',
+                                        'h-9 rounded-full px-3.5 text-xs font-medium shadow-none',
+                                        !active && 'bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
                                     )}
                                 >
-                                    {countByCategory[cat] ?? 0}
-                                </span>
-                            </Button>
-                        );
-                    })}
+                                    {cat}
+                                    <span
+                                        className={cn(
+                                            'ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] tabular-nums',
+                                            active
+                                                ? 'bg-primary-foreground/20 text-primary-foreground'
+                                                : 'bg-muted text-muted-foreground',
+                                        )}
+                                    >
+                                        {countByCategory[cat] ?? 0}
+                                    </span>
+                                </Button>
+                            );
+                        })}
+                    </div>
+
+                    {filteredFaqs.length > 0 && (
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 rounded-lg text-xs text-muted-foreground hover:text-foreground"
+                            onClick={() => {
+                                if (openItems.length > 0) {
+                                    setOpenItems([]);
+                                } else {
+                                    setOpenItems(filteredFaqs.map((f) => f.question));
+                                }
+                            }}
+                        >
+                            {openItems.length > 0 ? 'Tutup Semua Jawaban' : 'Buka Semua Jawaban'}
+                        </Button>
+                    )}
                 </div>
 
                 {/* FAQ List */}
                 <section>
                     {filteredFaqs.length === 0 ? (
-                        <Card>
+                        <Card className="gap-0 bg-card py-0 shadow-none">
                             <CardContent className="flex flex-col items-center justify-center py-14 text-center">
                                 <Search className="mb-3 size-8 text-muted-foreground/50" />
                                 <p className="text-sm font-semibold">
@@ -287,32 +326,63 @@ export default function FaqPage({ canonicalUrl }: { canonicalUrl?: string }) {
                             </CardContent>
                         </Card>
                     ) : (
-                        <Accordion type="single" collapsible className="space-y-3">
-                            {filteredFaqs.map((faq, idx) => (
-                                <AccordionItem
-                                    key={faq.question}
-                                    value={`faq-${idx}`}
-                                    className="overflow-hidden rounded-2xl border bg-card px-4 transition-colors last:border-b hover:border-primary/40 sm:px-5"
-                                >
-                                    <AccordionTrigger className="items-center py-4 text-left hover:no-underline">
-                                        <div className="flex flex-1 flex-wrap items-center justify-between gap-2 pr-3 sm:flex-nowrap">
-                                            <span className="text-sm font-semibold leading-snug sm:text-[15px]">
-                                                {faq.question}
-                                            </span>
-                                            <Badge
-                                                variant="secondary"
-                                                className="shrink-0 bg-primary/10 text-[10px] font-medium text-primary"
-                                            >
-                                                {faq.category}
-                                            </Badge>
-                                        </div>
-                                    </AccordionTrigger>
-                                    <AccordionContent className="pb-4 pt-0 text-sm leading-relaxed text-muted-foreground">
-                                        <Separator className="mb-3" />
-                                        {faq.answer}
-                                    </AccordionContent>
-                                </AccordionItem>
-                            ))}
+                        <Accordion
+                            type="multiple"
+                            value={openItems}
+                            onValueChange={setOpenItems}
+                            className="space-y-3"
+                        >
+                            {filteredFaqs.map((faq) => {
+                                const CatIcon = categoryIcons[faq.category];
+                                const isOpen = openItems.includes(faq.question);
+
+                                return (
+                                    <AccordionItem
+                                        key={faq.question}
+                                        value={faq.question}
+                                        className={cn(
+                                            'overflow-hidden rounded-2xl border transition-colors last:border-b',
+                                            isOpen
+                                                ? 'border-primary/35 bg-primary/5'
+                                                : 'bg-card hover:border-primary/40',
+                                        )}
+                                    >
+                                        <AccordionTrigger className="items-center px-4 py-4 text-left hover:no-underline sm:px-5">
+                                            <div className="flex flex-1 items-center gap-3 pr-3">
+                                                <div
+                                                    className={cn(
+                                                        'flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors',
+                                                        isOpen
+                                                            ? 'bg-primary text-primary-foreground shadow-sm'
+                                                            : 'bg-primary/12 text-primary',
+                                                    )}
+                                                >
+                                                    <CatIcon className="size-4" />
+                                                </div>
+                                                <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2 sm:flex-nowrap">
+                                                    <span className="text-sm font-semibold leading-snug sm:text-[15px]">
+                                                        {faq.question}
+                                                    </span>
+                                                    <Badge
+                                                        variant="secondary"
+                                                        className={cn(
+                                                            'shrink-0 rounded-md px-2 py-0.5 text-[10px] font-medium',
+                                                            isOpen
+                                                                ? 'bg-primary/15 text-primary'
+                                                                : 'bg-primary/10 text-primary',
+                                                        )}
+                                                    >
+                                                        {faq.category}
+                                                    </Badge>
+                                                </div>
+                                            </div>
+                                        </AccordionTrigger>
+                                        <AccordionContent className="border-t bg-background/70 px-4 py-4 text-sm leading-relaxed text-muted-foreground sm:px-5 sm:pl-[4.25rem]">
+                                            {faq.answer}
+                                        </AccordionContent>
+                                    </AccordionItem>
+                                );
+                            })}
                         </Accordion>
                     )}
                 </section>
@@ -322,24 +392,27 @@ export default function FaqPage({ canonicalUrl }: { canonicalUrl?: string }) {
                     <h2 className="text-center text-lg font-bold tracking-tight">
                         Jelajahi Informasi Lainnya
                     </h2>
-                    <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="grid gap-4 sm:grid-cols-3">
                         {quickLinks.map((item) => {
                             const Icon = item.icon;
                             return (
-                                <Link key={item.href} href={item.href} className="group block">
-                                    <Card className="h-full gap-0 bg-card py-0 shadow-none transition-colors group-hover:border-primary/40">
-                                        <CardContent className="space-y-2.5 p-5">
+                                <Link key={item.href} href={item.href} className="group block h-full">
+                                    <Card className="flex h-full flex-col gap-0 overflow-hidden bg-card py-0 shadow-none transition-colors group-hover:border-primary/40">
+                                        <CardContent className="flex-1 space-y-2.5 p-5">
                                             <div className="flex size-10 items-center justify-center rounded-xl bg-primary/12 text-primary">
                                                 <Icon className="size-4.5" />
                                             </div>
-                                            <p className="flex items-center gap-1 text-sm font-semibold group-hover:text-primary">
+                                            <p className="text-sm font-bold group-hover:text-primary">
                                                 {item.title}
-                                                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                                             </p>
                                             <p className="text-xs leading-relaxed text-muted-foreground">
                                                 {item.desc}
                                             </p>
                                         </CardContent>
+                                        <div className="flex items-center justify-between border-t bg-muted/20 px-5 py-3 text-xs font-medium text-muted-foreground group-hover:text-primary">
+                                            <span>Buka Halaman</span>
+                                            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                                        </div>
                                     </Card>
                                 </Link>
                             );
