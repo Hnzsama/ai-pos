@@ -30,6 +30,52 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
+Route::get('fitur', function () {
+    return Inertia::render('public/features', [
+        'canonicalUrl' => url('/fitur'),
+    ]);
+})->name('features');
+
+Route::get('ulasan', function () {
+    return Inertia::render('public/reviews', [
+        'canonicalUrl' => url('/ulasan'),
+    ]);
+})->name('reviews');
+
+Route::get('paket', function () {
+    $tenantPlans = Plan::query()
+        ->forTenant()
+        ->where('is_active', true)
+        ->orderBy('sort_order')
+        ->orderBy('price')
+        ->get(['id', 'name', 'slug', 'description', 'price', 'duration_days', 'ai_quota', 'features']);
+
+    $supplierPlans = Plan::query()
+        ->forSupplier()
+        ->where('is_active', true)
+        ->orderBy('sort_order')
+        ->orderBy('price')
+        ->get(['id', 'name', 'slug', 'description', 'price', 'duration_days', 'ai_quota', 'features']);
+
+    return Inertia::render('public/pricing', [
+        'tenantPlans' => $tenantPlans,
+        'supplierPlans' => $supplierPlans,
+        'canonicalUrl' => url('/paket'),
+    ]);
+})->name('pricing');
+
+Route::get('faq', function () {
+    return Inertia::render('public/faq', [
+        'canonicalUrl' => url('/faq'),
+    ]);
+})->name('faq');
+
+Route::get('kontak', function () {
+    return Inertia::render('public/contact', [
+        'canonicalUrl' => url('/kontak'),
+    ]);
+})->name('contact');
+
 Route::get('panduan', function () {
     return Inertia::render('public/guide', [
         'canonicalUrl' => url('/panduan'),
@@ -39,7 +85,12 @@ Route::get('panduan', function () {
 Route::get('sitemap.xml', function () {
     $urls = [
         ['loc' => url('/'), 'priority' => '1.0', 'changefreq' => 'weekly'],
+        ['loc' => url('/fitur'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+        ['loc' => url('/ulasan'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+        ['loc' => url('/paket'), 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => url('/faq'), 'priority' => '0.8', 'changefreq' => 'monthly'],
         ['loc' => url('/panduan'), 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => url('/kontak'), 'priority' => '0.8', 'changefreq' => 'monthly'],
         ['loc' => url('/invoice/verify'), 'priority' => '0.7', 'changefreq' => 'monthly'],
         ['loc' => url('/login'), 'priority' => '0.6', 'changefreq' => 'monthly'],
         ['loc' => url('/register'), 'priority' => '0.8', 'changefreq' => 'monthly'],

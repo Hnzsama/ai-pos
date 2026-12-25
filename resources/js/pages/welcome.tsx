@@ -455,21 +455,24 @@ export default function Welcome({
                             </div>
                         </Link>
 
-                        <nav className="hidden items-center gap-1 md:flex">
+                        <nav className="hidden items-center gap-0.5 lg:flex">
                             <Button asChild variant="ghost" size="sm">
-                                <a href="#fitur">Fitur</a>
+                                <Link href="/fitur">Fitur</Link>
                             </Button>
                             <Button asChild variant="ghost" size="sm">
-                                <a href="#ulasan">Ulasan</a>
+                                <Link href="/ulasan">Ulasan</Link>
                             </Button>
                             <Button asChild variant="ghost" size="sm">
-                                <a href="#paket">Paket & Harga</a>
+                                <Link href="/paket">Paket &amp; Harga</Link>
                             </Button>
                             <Button asChild variant="ghost" size="sm">
-                                <a href="#faq">FAQ</a>
+                                <Link href="/faq">FAQ</Link>
                             </Button>
                             <Button asChild variant="ghost" size="sm">
                                 <Link href="/panduan">Panduan</Link>
+                            </Button>
+                            <Button asChild variant="ghost" size="sm">
+                                <Link href="/kontak">Kontak</Link>
                             </Button>
                         </nav>
 
@@ -528,11 +531,12 @@ export default function Welcome({
                                     </SheetHeader>
                                     <div className="mt-6 flex flex-col gap-1 px-4">
                                         {[
-                                            { label: 'Fitur Utama', href: '#fitur' },
-                                            { label: 'Ulasan Pelanggan', href: '#ulasan' },
-                                            { label: 'Paket & Harga', href: '#paket' },
-                                            { label: 'FAQ', href: '#faq' },
+                                            { label: 'Fitur Utama', href: '/fitur' },
+                                            { label: 'Ulasan Pelanggan', href: '/ulasan' },
+                                            { label: 'Paket & Harga', href: '/paket' },
+                                            { label: 'FAQ', href: '/faq' },
                                             { label: 'Panduan Pengguna', href: '/panduan' },
+                                            { label: 'Kontak', href: '/kontak' },
                                         ].map((link) => (
                                             <Button
                                                 key={link.href}
@@ -540,7 +544,7 @@ export default function Welcome({
                                                 variant="ghost"
                                                 className="h-11 justify-start rounded-lg text-sm"
                                             >
-                                                <a href={link.href}>{link.label}</a>
+                                                <Link href={link.href}>{link.label}</Link>
                                             </Button>
                                         ))}
                                         <Separator className="my-3" />
@@ -1717,28 +1721,33 @@ export default function Welcome({
                                 <p className="font-semibold text-foreground">Navigasi</p>
                                 <ul className="space-y-2 text-muted-foreground">
                                     <li>
-                                        <a href="#fitur" className="transition-colors hover:text-foreground">
+                                        <Link href="/fitur" className="transition-colors hover:text-foreground">
                                             Fitur Utama
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li>
-                                        <a href="#ulasan" className="transition-colors hover:text-foreground">
+                                        <Link href="/ulasan" className="transition-colors hover:text-foreground">
                                             Ulasan Pelanggan
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li>
-                                        <a href="#paket" className="transition-colors hover:text-foreground">
-                                            Paket & Harga
-                                        </a>
+                                        <Link href="/paket" className="transition-colors hover:text-foreground">
+                                            Paket &amp; Harga
+                                        </Link>
                                     </li>
                                     <li>
-                                        <a href="#faq" className="transition-colors hover:text-foreground">
+                                        <Link href="/faq" className="transition-colors hover:text-foreground">
                                             FAQ
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li>
                                         <Link href="/panduan" className="transition-colors hover:text-foreground">
                                             Panduan Pengguna
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/kontak" className="transition-colors hover:text-foreground">
+                                            Kontak
                                         </Link>
                                     </li>
                                 </ul>

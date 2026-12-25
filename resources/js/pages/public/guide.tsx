@@ -1,4 +1,4 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
 import {
     ArrowLeft,
@@ -37,7 +37,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { ThemeToggle } from '@/components/theme-toggle';
+import PublicLayout from '@/layouts/public-layout';
 import {
     Accordion,
     AccordionContent,
@@ -65,8 +65,7 @@ import {
 } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
-import { dashboard, login, register } from '@/routes';
-import type { User } from '@/types/auth';
+import { login } from '@/routes';
 
 type GuideRole = 'tenant' | 'supplier' | 'admin';
 
@@ -678,7 +677,6 @@ const roleMeta: Record<
 };
 
 export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: string }) {
-    const { auth } = usePage<{ auth: { user: User | null } }>().props;
     const [activeTab, setActiveTab] = useState<GuideRole>('tenant');
     const [searchQuery, setSearchQuery] = useState('');
     const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -720,7 +718,7 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
     }, [filteredGuides]);
 
     return (
-        <>
+        <PublicLayout subtitle="Panduan Penggunaan">
             <Head title="Panduan Penggunaan & Akun Demo — Inventrack">
                 <meta
                     name="description"
@@ -729,62 +727,7 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                 {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
             </Head>
 
-            <div className="min-h-screen bg-background text-foreground">
-                {/* Sticky Header */}
-                <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
-                    <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6">
-                        <Link href="/" className="flex shrink-0 items-center gap-2.5">
-                            <img
-                                src="/favicon.svg"
-                                alt="Inventrack"
-                                className="size-8 rounded-xl object-cover shadow-sm sm:size-9"
-                            />
-                            <div className="flex flex-col leading-none">
-                                <span className="whitespace-nowrap text-sm font-bold tracking-tight sm:text-base">
-                                    Inventrack
-                                </span>
-                                <span className="hidden text-[10px] text-muted-foreground sm:block">
-                                    Panduan Penggunaan
-                                </span>
-                            </div>
-                        </Link>
-
-                        <nav className="hidden items-center gap-1 md:flex">
-                            <Button asChild variant="ghost" size="sm">
-                                <a href="#akun-demo">Akun Demo</a>
-                            </Button>
-                            <Button asChild variant="ghost" size="sm">
-                                <a href="#panduan-menu">Panduan Menu</a>
-                            </Button>
-                            <Button asChild variant="ghost" size="sm">
-                                <Link href="/invoice/verify">Verifikasi Invoice</Link>
-                            </Button>
-                        </nav>
-
-                        <div className="flex items-center gap-1.5 sm:gap-2">
-                            <ThemeToggle />
-                            {auth.user ? (
-                                <Button asChild size="sm" className="h-9 rounded-lg px-3 sm:px-4">
-                                    <Link href={dashboard()}>
-                                        Dashboard
-                                        <ArrowRight className="ml-1.5 size-3.5" />
-                                    </Link>
-                                </Button>
-                            ) : (
-                                <>
-                                    <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-                                        <Link href={login()}>Masuk</Link>
-                                    </Button>
-                                    <Button asChild size="sm" className="h-9 rounded-lg px-3 sm:px-4">
-                                        <Link href={register()}>Daftar Gratis</Link>
-                                    </Button>
-                                </>
-                            )}
-                        </div>
-                    </div>
-                </header>
-
-                <main className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:space-y-12 sm:px-6 sm:py-12">
+            <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:space-y-12 sm:px-6 sm:py-12">
                     {/* Hero Section */}
                     <section className="space-y-5">
                         <Button asChild variant="ghost" size="sm" className="-ml-2 h-8 text-muted-foreground">
@@ -1210,33 +1153,7 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                             ))}
                         </Tabs>
                     </section>
-                </main>
-
-                {/* Simple Footer */}
-                <footer className="mt-12 border-t bg-muted/20">
-                    <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6">
-                        <div className="flex items-center gap-2">
-                            <img
-                                src="/favicon.svg"
-                                alt="Inventrack"
-                                className="size-5 rounded-md object-cover"
-                            />
-                            <span>Inventrack — Toko &amp; Supplier Platform</span>
-                        </div>
-                        <div className="flex items-center gap-4">
-                            <Link href="/" className="hover:text-foreground">
-                                Beranda
-                            </Link>
-                            <Link href="/invoice/verify" className="hover:text-foreground">
-                                Verifikasi Invoice
-                            </Link>
-                            <Link href={login()} className="hover:text-foreground">
-                                Masuk
-                            </Link>
-                        </div>
-                    </div>
-                </footer>
-            </div>
-        </>
+                </div>
+            </PublicLayout>
     );
 }
