@@ -67,8 +67,18 @@ type InvoiceRow = {
     created_at: string;
 };
 
+type PaymentMethodItem = {
+    id: number;
+    code: string;
+    name: string;
+    group: string;
+    fee_type: 'fixed' | 'percent';
+    fee_value: number;
+};
+
 type Props = {
     plans: Plan[];
+    paymentMethods: PaymentMethodItem[];
     invoices: InvoiceRow[];
     midtransConfigured: boolean;
     currentPlanId: number | null;
@@ -76,8 +86,17 @@ type Props = {
     hasPendingInvoice: boolean;
 };
 
+function calcAdminFee(subtotal: number, method?: PaymentMethodItem | null): number {
+    if (!method || subtotal <= 0) return 0;
+    if (method.fee_type === 'percent') {
+        return Math.ceil((subtotal * Number(method.fee_value)) / 100);
+    }
+    return Math.round(Number(method.fee_value));
+}
+
 export default function TenantSubscriptionIndex({
     plans,
+    paymentMethods,
     invoices,
     midtransConfigured,
     currentPlanId,
@@ -87,7 +106,16 @@ export default function TenantSubscriptionIndex({
     const { props } = usePage<{ subscription: SubscriptionSummary | null }>();
     const activeSub = props.subscription;
     const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
+    const [selectedMethodCode, setSelectedMethodCode] = useState<string>(
+        paymentMethods[0]?.code ?? '',
+    );
     const [paymentNote, setPaymentNote] = useState('');
+    const [submitting, setSubmitting] = useState(false);
+
+    const selectedMethod = paymentMethods.find((m) => m.code === selectedMethodCode) ?? paymentMethods[0] ?? null;
+    const previewSubtotal = selectedPlan?.price ?? 0;
+    const previewAdminFee = calcAdminFee(previewSubtotal, selectedMethod);
+    const previewTotal = previewSubtotal + previewAdminFee;
 
     const quotaPct =
         activeSub && activeSub.ai_quota_limit > 0
@@ -101,11 +129,13 @@ export default function TenantSubscriptionIndex({
 
     const submitUpgrade = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!selectedPlan) return;
+        if (!selectedPlan || !selectedMethod) return;
+        setSubmitting(true);
         router.post(
             '/tenant/subscription',
             {
                 plan_id: selectedPlan.id,
+                payment_method_code: selectedMethod.code,
                 payment_note: paymentNote || undefined,
             },
             {
@@ -113,6 +143,7 @@ export default function TenantSubscriptionIndex({
                     setSelectedPlan(null);
                     setPaymentNote('');
                 },
+                onFinish: () => setSubmitting(false),
             },
         );
     };
@@ -380,20 +411,16 @@ export default function TenantSubscriptionIndex({
                                                             {formatRupiah(inv.amount)}
                                                         </TableCell>
                                                         <TableCell className="px-4 text-right">
-                                                            {isPending && inv.midtrans_redirect_url ? (
+                                                            {isPending ? (
                                                                 <Button
                                                                     asChild
                                                                     size="sm"
                                                                     className="h-7 rounded-md bg-primary px-2.5 text-[11px] text-primary-foreground hover:bg-primary/90"
                                                                 >
-                                                                    <a
-                                                                        href={inv.midtrans_redirect_url}
-                                                                        target="_blank"
-                                                                        rel="noreferrer"
-                                                                    >
+                                                                    <Link href={`/tenant/subscription/invoices/${inv.id}`}>
                                                                         Bayar
-                                                                        <ExternalLink className="ml-1 size-3" />
-                                                                    </a>
+                                                                        <ChevronRight className="ml-0.5 size-3" />
+                                                                    </Link>
                                                                 </Button>
                                                             ) : (
                                                                 <Button
@@ -470,20 +497,16 @@ export default function TenantSubscriptionIndex({
                                                         {formatRupiah(inv.amount)}
                                                     </span>
                                                 </div>
-                                                {isPending && inv.midtrans_redirect_url && (
+                                                {isPending && (
                                                     <Button
                                                         asChild
                                                         size="sm"
                                                         className="h-8 w-full rounded-lg bg-primary text-xs text-primary-foreground hover:bg-primary/90"
                                                     >
-                                                        <a
-                                                            href={inv.midtrans_redirect_url}
-                                                            target="_blank"
-                                                            rel="noreferrer"
-                                                        >
-                                                            Bayar Sekarang
-                                                            <ExternalLink className="ml-1.5 size-3.5" />
-                                                        </a>
+                                                        <Link href={`/tenant/subscription/invoices/${inv.id}`}>
+                                                            Lanjutkan Pembayaran
+                                                            <ChevronRight className="ml-1 size-3.5" />
+                                                        </Link>
                                                     </Button>
                                                 )}
                                             </div>
@@ -500,14 +523,76 @@ export default function TenantSubscriptionIndex({
                 open={selectedPlan !== null}
                 onOpenChange={(open) => !open && setSelectedPlan(null)}
             >
-                <DrawerContent>
+                <DrawerContent className="max-h-[90vh]">
                     <DrawerHeader className="text-left">
                         <DrawerTitle>Upgrade ke {selectedPlan?.name}</DrawerTitle>
                         <DrawerDescription>
-                            Total tagihan {formatRupiah(selectedPlan?.price)} untuk {selectedPlan?.duration_days} hari via Midtrans.
+                            Pilih metode pembayaran aktif. QRIS atau nomor Virtual Account langsung tampil di halaman pembayaran.
                         </DrawerDescription>
                     </DrawerHeader>
-                    <form onSubmit={submitUpgrade} className="space-y-3 px-4 pb-4">
+                    <form onSubmit={submitUpgrade} className="space-y-4 overflow-y-auto px-4 pb-4">
+                        <div className="space-y-2">
+                            <Label className="text-xs font-semibold">Pilih Metode Pembayaran</Label>
+                            {paymentMethods.length === 0 ? (
+                                <p className="rounded-xl border border-dashed p-3 text-xs text-muted-foreground">
+                                    Belum ada metode pembayaran aktif dari admin.
+                                </p>
+                            ) : (
+                                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                                    {paymentMethods.map((m) => {
+                                        const fee = calcAdminFee(previewSubtotal, m);
+                                        const active = selectedMethod?.code === m.code;
+                                        return (
+                                            <Button
+                                                key={m.code}
+                                                type="button"
+                                                variant="outline"
+                                                onClick={() => setSelectedMethodCode(m.code)}
+                                                className={`h-auto justify-between rounded-xl px-3 py-2.5 text-left ${
+                                                    active
+                                                        ? 'border-primary bg-primary/10 text-foreground ring-1 ring-primary/30 hover:bg-primary/10'
+                                                        : 'hover:border-primary/40'
+                                                }`}
+                                            >
+                                                <div className="min-w-0">
+                                                    <p className="truncate text-xs font-semibold">
+                                                        {m.name}
+                                                    </p>
+                                                    <p className="text-[10px] font-normal text-muted-foreground uppercase">
+                                                        {m.group}
+                                                    </p>
+                                                </div>
+                                                <span className="shrink-0 text-[11px] font-semibold text-primary tabular-nums">
+                                                    +{formatRupiah(fee)}
+                                                </span>
+                                            </Button>
+                                        );
+                                    })}
+                                </div>
+                            )}
+                        </div>
+
+                        {selectedPlan && (
+                            <div className="space-y-1.5 rounded-xl border bg-muted/20 p-3 text-xs tabular-nums">
+                                <div className="flex justify-between">
+                                    <span className="text-muted-foreground">
+                                        Harga Paket {selectedPlan.name} ({selectedPlan.duration_days} hari)
+                                    </span>
+                                    <span className="font-medium">{formatRupiah(previewSubtotal)}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-muted-foreground">
+                                        Biaya Admin ({selectedMethod?.name ?? '-'})
+                                    </span>
+                                    <span className="font-medium">{formatRupiah(previewAdminFee)}</span>
+                                </div>
+                                <div className="flex justify-between border-t pt-1.5 text-sm font-bold">
+                                    <span>Total Bayar</span>
+                                    <span className="text-primary">{formatRupiah(previewTotal)}</span>
+                                </div>
+                            </div>
+                        )}
+
                         <div className="space-y-1.5">
                             <Label className="text-xs">Catatan (Opsional)</Label>
                             <Textarea
@@ -518,12 +603,15 @@ export default function TenantSubscriptionIndex({
                                 className="rounded-xl"
                             />
                         </div>
-                        <DrawerFooter className="px-0">
+                        <DrawerFooter className="px-0 pt-0">
                             <Button
                                 type="submit"
-                                className="h-11 w-full rounded-xl bg-primary text-primary-foreground hover:bg-primary/90"
+                                disabled={submitting || !selectedMethod}
+                                className="h-11 w-full rounded-xl bg-primary text-xs font-semibold text-primary-foreground hover:bg-primary/90"
                             >
-                                Buat Tagihan & Bayar Midtrans
+                                {submitting
+                                    ? 'Membuat Kode Pembayaran...'
+                                    : `Buat Tagihan & Bayar ${formatRupiah(previewTotal)}`}
                             </Button>
                         </DrawerFooter>
                     </form>

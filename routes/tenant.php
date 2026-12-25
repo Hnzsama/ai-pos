@@ -86,6 +86,11 @@ Route::middleware(['auth', 'role:tenant', 'active.tenant'])
 
         Route::get('subscription', [SubscriptionController::class, 'index'])->name('subscription.index');
         Route::post('subscription', [SubscriptionController::class, 'requestUpgrade'])->name('subscription.store');
+        Route::get('subscription/invoices/{invoice}', [SubscriptionController::class, 'showInvoice'])->name('subscription.invoices.show');
+        Route::get('subscription/invoices/{invoice}/receipt', [SubscriptionController::class, 'receiptPdf'])->name('subscription.invoices.receipt');
+        Route::get('subscription/invoices/{invoice}/status', [SubscriptionController::class, 'checkStatus'])->name('subscription.invoices.status');
+        Route::post('subscription/invoices/{invoice}/change-method', [SubscriptionController::class, 'changePaymentMethod'])->name('subscription.invoices.change-method');
+        Route::post('subscription/invoices/{invoice}/cancel', [SubscriptionController::class, 'cancelInvoice'])->name('subscription.invoices.cancel');
 
         Route::get('invoices', [InvoiceController::class, 'index'])->name('invoices.index');
         Route::post('invoices', [InvoiceController::class, 'store'])->name('invoices.store');
