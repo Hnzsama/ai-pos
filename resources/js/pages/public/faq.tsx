@@ -292,23 +292,23 @@ export default function FaqPage({ canonicalUrl }: { canonicalUrl?: string }) {
                                 <AccordionItem
                                     key={faq.question}
                                     value={`faq-${idx}`}
-                                    className="rounded-xl border bg-card px-4 transition-colors hover:border-primary/40 sm:px-5"
+                                    className="rounded-xl border bg-card px-4 transition-colors last:border-b hover:border-primary/40 sm:px-5"
                                 >
-                                    <AccordionTrigger className="py-4 text-left hover:no-underline">
-                                        <div className="space-y-1.5 pr-3">
+                                    <AccordionTrigger className="items-center py-4 text-left hover:no-underline">
+                                        <div className="flex flex-1 flex-wrap items-center justify-between gap-2 pr-3 sm:flex-nowrap">
+                                            <span className="text-sm font-semibold leading-snug sm:text-[15px]">
+                                                {faq.question}
+                                            </span>
                                             <Badge
                                                 variant="secondary"
-                                                className="bg-primary/10 text-[10px] font-medium text-primary"
+                                                className="shrink-0 bg-primary/10 text-[10px] font-medium text-primary"
                                             >
                                                 {faq.category}
                                             </Badge>
-                                            <p className="text-sm font-semibold leading-snug sm:text-base">
-                                                {faq.question}
-                                            </p>
                                         </div>
                                     </AccordionTrigger>
-                                    <AccordionContent className="pb-5 pt-0 text-sm leading-relaxed text-muted-foreground">
-                                        <Separator className="mb-3.5" />
+                                    <AccordionContent className="pb-4 pt-0 text-sm leading-relaxed text-muted-foreground">
+                                        <Separator className="mb-3" />
                                         {faq.answer}
                                     </AccordionContent>
                                 </AccordionItem>
@@ -327,7 +327,7 @@ export default function FaqPage({ canonicalUrl }: { canonicalUrl?: string }) {
                             const Icon = item.icon;
                             return (
                                 <Link key={item.href} href={item.href} className="group block">
-                                    <Card className="h-full transition-colors group-hover:border-primary/50">
+                                    <Card className="h-full gap-0 py-0 transition-colors group-hover:border-primary/50">
                                         <CardContent className="space-y-2.5 p-5">
                                             <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                                                 <Icon className="size-4.5" />

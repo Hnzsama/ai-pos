@@ -317,7 +317,7 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                             const Icon = item.icon;
                             return (
                                 <Link key={item.href} href={item.href} className="group block">
-                                    <Card className="h-full transition-colors group-hover:border-primary/50">
+                                    <Card className="h-full gap-0 py-0 transition-colors group-hover:border-primary/50">
                                         <CardContent className="space-y-2.5 p-5">
                                             <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                                                 <Icon className="size-4.5" />
