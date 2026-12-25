@@ -1,4 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
+import { PublicSeo } from '@/components/public-seo';
 import {
     ArrowRight,
     BadgeCheck,
@@ -227,13 +228,26 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
 
     return (
         <PublicLayout>
-            <Head title="Ulasan Pelanggan — Inventrack">
-                <meta
-                    name="description"
-                    content="Rating 4.9/5 dari 320+ ulasan nyata pemilik toko retail, warung, minimarket, dan supplier grosir yang menggunakan Inventrack setiap hari."
-                />
-                {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-            </Head>
+            <PublicSeo
+                title="Ulasan Pelanggan — Inventrack"
+                description="Rating 4.9/5 dari 320+ ulasan nyata pemilik toko retail, warung, minimarket, dan supplier grosir yang menggunakan Inventrack setiap hari."
+                canonicalUrl={canonicalUrl}
+                keywords="ulasan inventrack, testimoni aplikasi kasir pos, review pos ai indonesia"
+                jsonLd={{
+                    '@context': 'https://schema.org',
+                    '@type': 'SoftwareApplication',
+                    name: 'Inventrack',
+                    applicationCategory: 'BusinessApplication',
+                    operatingSystem: 'Web',
+                    aggregateRating: {
+                        '@type': 'AggregateRating',
+                        ratingValue: '4.9',
+                        reviewCount: '320',
+                        bestRating: '5',
+                        worstRating: '1',
+                    },
+                }}
+            />
 
             {/* Hero with subtle backdrop */}
             <section className="relative overflow-hidden border-b bg-background">

@@ -1,4 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
+import { PublicSeo } from '@/components/public-seo';
 import {
     ArrowRight,
     BookOpen,
@@ -130,13 +131,20 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
 
     return (
         <PublicLayout>
-            <Head title="Kontak — Inventrack">
-                <meta
-                    name="description"
-                    content="Hubungi tim Inventrack untuk demo aplikasi, dukungan teknis Tenant Toko & Supplier Grosir, atau pertanyaan paket langganan."
-                />
-                {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-            </Head>
+            <PublicSeo
+                title="Kontak — Inventrack"
+                description="Hubungi tim Inventrack untuk demo aplikasi, dukungan teknis Tenant Toko & Supplier Grosir, atau pertanyaan paket langganan."
+                canonicalUrl={canonicalUrl}
+                keywords="kontak inventrack, hubungi cs inventrack, demo aplikasi kasir pos"
+                jsonLd={canonicalUrl ? {
+                    '@context': 'https://schema.org',
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                        { '@type': 'ListItem', position: 1, name: 'Beranda', item: canonicalUrl.replace('/kontak', '/') },
+                        { '@type': 'ListItem', position: 2, name: 'Kontak', item: canonicalUrl },
+                    ],
+                } : undefined}
+            />
 
             {/* Hero */}
             <section className="relative overflow-hidden border-b bg-background">

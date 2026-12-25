@@ -1,4 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
+import { PublicSeo } from '@/components/public-seo';
 import type { LucideIcon } from 'lucide-react';
 import {
     ArrowRight,
@@ -184,13 +185,24 @@ export default function FaqPage({ canonicalUrl }: { canonicalUrl?: string }) {
 
     return (
         <PublicLayout>
-            <Head title="FAQ — Pertanyaan Umum Inventrack">
-                <meta
-                    name="description"
-                    content="Jawaban lengkap atas pertanyaan yang sering diajukan seputar Inventrack: AI Camera, Kasir POS, multi-satuan, PO supplier, pembayaran Midtrans, dan keamanan data."
-                />
-                {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-            </Head>
+            <PublicSeo
+                title="FAQ — Pertanyaan Umum Inventrack"
+                description="Jawaban lengkap atas pertanyaan yang sering diajukan seputar Inventrack: AI Camera, Kasir POS, multi-satuan, PO supplier, pembayaran Midtrans, dan keamanan data."
+                canonicalUrl={canonicalUrl}
+                keywords="faq inventrack, tanya jawab aplikasi kasir pos, cara bayar midtrans qris"
+                jsonLd={{
+                    '@context': 'https://schema.org',
+                    '@type': 'FAQPage',
+                    mainEntity: faqs.map((f) => ({
+                        '@type': 'Question',
+                        name: f.question,
+                        acceptedAnswer: {
+                            '@type': 'Answer',
+                            text: f.answer,
+                        },
+                    })),
+                }}
+            />
 
             {/* Hero */}
             <section className="relative overflow-hidden border-b bg-background">

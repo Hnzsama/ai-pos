@@ -1,4 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
+import { PublicSeo } from '@/components/public-seo';
 import {
     ArrowRight,
     Check,
@@ -376,13 +377,20 @@ export default function PricingPage({
 
     return (
         <PublicLayout>
-            <Head title="Paket & Harga — Inventrack">
-                <meta
-                    name="description"
-                    content="Pilih paket langganan Inventrack yang transparan untuk Tenant Toko maupun Supplier Grosir. Mulai gratis, upgrade kapan saja via QRIS & Virtual Account Midtrans."
-                />
-                {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-            </Head>
+            <PublicSeo
+                title="Paket & Harga — Inventrack"
+                description="Pilih paket langganan Inventrack yang transparan untuk Tenant Toko maupun Supplier Grosir. Mulai gratis, upgrade kapan saja via QRIS & Virtual Account Midtrans."
+                canonicalUrl={canonicalUrl}
+                keywords="harga inventrack, paket kasir pos ai, langganan aplikasi toko dan supplier"
+                jsonLd={canonicalUrl ? {
+                    '@context': 'https://schema.org',
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                        { '@type': 'ListItem', position: 1, name: 'Beranda', item: canonicalUrl.replace('/paket', '/') },
+                        { '@type': 'ListItem', position: 2, name: 'Paket & Harga', item: canonicalUrl },
+                    ],
+                } : undefined}
+            />
 
             {/* Hero */}
             <section className="relative overflow-hidden border-b bg-background">

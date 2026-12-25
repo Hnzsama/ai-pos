@@ -1,4 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
+import { PublicSeo } from '@/components/public-seo';
 import {
     AlertTriangle,
     ArrowRight,
@@ -162,13 +163,20 @@ const comparisons = [
 export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }) {
     return (
         <PublicLayout>
-            <Head title="Fitur Lengkap — Inventrack">
-                <meta
-                    name="description"
-                    content="Jelajahi fitur lengkap Inventrack: AI Camera Stock Recognition, Kasir POS mobile-first, multi-satuan jual, manajemen PO supplier grosir, ongkir otomatis, dan laporan laba rugi akurat."
-                />
-                {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-            </Head>
+            <PublicSeo
+                title="Fitur Lengkap — Inventrack"
+                description="Jelajahi fitur lengkap Inventrack: AI Camera Stock Recognition, Kasir POS mobile-first, multi-satuan jual, manajemen PO supplier grosir, ongkir otomatis, dan laporan laba rugi akurat."
+                canonicalUrl={canonicalUrl}
+                keywords="fitur kasir pos, ai stock recognition, multi satuan pos, aplikasi supplier grosir, inventrack"
+                jsonLd={canonicalUrl ? {
+                    '@context': 'https://schema.org',
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                        { '@type': 'ListItem', position: 1, name: 'Beranda', item: canonicalUrl.replace('/fitur', '/') },
+                        { '@type': 'ListItem', position: 2, name: 'Fitur', item: canonicalUrl },
+                    ],
+                } : undefined}
+            />
 
             {/* Hero */}
             <section className="relative overflow-hidden border-b bg-background">

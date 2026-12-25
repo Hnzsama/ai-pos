@@ -1,4 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
+import { PublicSeo } from '@/components/public-seo';
 import type { LucideIcon } from 'lucide-react';
 import {
     ArrowLeft,
@@ -731,13 +732,20 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
 
     return (
         <PublicLayout subtitle="Panduan Penggunaan">
-            <Head title="Panduan Penggunaan & Akun Demo — Inventrack">
-                <meta
-                    name="description"
-                    content="Panduan penggunaan lengkap per menu untuk Admin Platform, Tenant Toko, dan Supplier Grosir di Inventrack, beserta daftar akun demo untuk mencoba aplikasi."
-                />
-                {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-            </Head>
+            <PublicSeo
+                title="Panduan Penggunaan & Akun Demo — Inventrack"
+                description="Panduan penggunaan lengkap per menu untuk Admin Platform, Tenant Toko, dan Supplier Grosir di Inventrack, beserta daftar akun demo untuk mencoba aplikasi."
+                canonicalUrl={canonicalUrl}
+                keywords="panduan inventrack, cara pakai kasir pos ai, akun demo inventrack"
+                jsonLd={canonicalUrl ? {
+                    '@context': 'https://schema.org',
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                        { '@type': 'ListItem', position: 1, name: 'Beranda', item: canonicalUrl.replace('/panduan', '/') },
+                        { '@type': 'ListItem', position: 2, name: 'Panduan Pengguna', item: canonicalUrl },
+                    ],
+                } : undefined}
+            />
 
             {/* Hero with grid + glow backdrop */}
             <section className="relative overflow-hidden border-b bg-background">
