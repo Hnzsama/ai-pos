@@ -394,9 +394,38 @@ export default function Welcome({
                 <meta property="og:title" content={pageTitle} />
                 <meta property="og:description" content={pageDescription} />
                 {siteUrl && <meta property="og:url" content={siteUrl} />}
-                <meta name="twitter:card" content="summary_large_image" />
+                {siteUrl && (
+                    <>
+                        <meta
+                            property="og:image"
+                            content={`${siteUrl}/web-app-manifest-512x512.png`}
+                        />
+                        <meta property="og:image:width" content="512" />
+                        <meta property="og:image:height" content="512" />
+                        <meta property="og:image:alt" content="Logo Inventrack" />
+                        <meta
+                            name="twitter:image"
+                            content={`${siteUrl}/web-app-manifest-512x512.png`}
+                        />
+                    </>
+                )}
+                <meta name="twitter:card" content="summary" />
                 <meta name="twitter:title" content={pageTitle} />
                 <meta name="twitter:description" content={pageDescription} />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify({
+                            '@context': 'https://schema.org',
+                            '@type': 'Organization',
+                            name: 'Inventrack',
+                            url: siteUrl || undefined,
+                            logo: siteUrl
+                                ? `${siteUrl}/web-app-manifest-512x512.png`
+                                : undefined,
+                        }),
+                    }}
+                />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}

@@ -30,9 +30,12 @@
             }
         </style>
 
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <link rel="shortcut icon" href="/favicon.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <meta name="apple-mobile-web-app-title" content="{{ config('app.name', 'Inventrack') }}">
+        <link rel="manifest" href="/site.webmanifest">
         <meta name="theme-color" content="#ea580c">
 
         @fonts
@@ -50,7 +53,14 @@
             <meta property="og:url" content="{{ url()->current() }}">
             <meta property="og:title" content="{{ config('app.name', 'Inventrack') }} — Kasir POS Toko & Supplier Grosir AI">
             <meta property="og:description" content="Hubungkan kasir POS toko retail dan distributor grosir dalam satu platform. Scan stok kamera AI, multi-satuan, ongkir jarak otomatis, invoice QR, dan pembayaran Midtrans.">
-            <meta name="twitter:card" content="summary_large_image">
+            <meta property="og:image" content="{{ asset('web-app-manifest-512x512.png') }}">
+            <meta property="og:image:width" content="512">
+            <meta property="og:image:height" content="512">
+            <meta property="og:image:alt" content="Logo {{ config('app.name', 'Inventrack') }}">
+            <meta name="twitter:card" content="summary">
+            <meta name="twitter:title" content="{{ config('app.name', 'Inventrack') }} — Kasir POS Toko & Supplier Grosir AI">
+            <meta name="twitter:description" content="Hubungkan kasir POS toko retail dan distributor grosir dalam satu platform. Scan stok kamera AI, multi-satuan, ongkir jarak otomatis, invoice QR, dan pembayaran Midtrans.">
+            <meta name="twitter:image" content="{{ asset('web-app-manifest-512x512.png') }}">
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">
