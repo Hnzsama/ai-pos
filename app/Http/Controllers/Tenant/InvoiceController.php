@@ -124,8 +124,10 @@ class InvoiceController extends Controller
     public function pay(
         Request $request,
         Invoice $invoice,
-        MidtransService $midtrans,
     ): HttpResponse {
+        $tenant = $request->user()?->tenant;
+        abort_if($tenant === null || $invoice->tenant_id !== $tenant->id, 403);
+
         if ($invoice->status !== Invoice::STATUS_PENDING) {
             Inertia::flash('toast', [
                 'type' => 'error',
@@ -135,34 +137,7 @@ class InvoiceController extends Controller
             return back();
         }
 
-        $redirectUrl = $invoice->midtrans_redirect_url;
-
-        if (! is_string($redirectUrl) || $redirectUrl === '') {
-            $tenant = $request->user()?->tenant;
-            $plan = $invoice->plan;
-
-            if ($tenant !== null && $plan !== null && $midtrans->isConfigured()) {
-                $snap = $midtrans->createSnapTransaction($invoice, $tenant, $plan);
-                if ($snap !== null) {
-                    $invoice->update([
-                        'midtrans_snap_token' => $snap['token'],
-                        'midtrans_redirect_url' => $snap['redirect_url'],
-                    ]);
-                    $redirectUrl = $snap['redirect_url'];
-                }
-            }
-        }
-
-        if (is_string($redirectUrl) && $redirectUrl !== '') {
-            return Inertia::location($redirectUrl);
-        }
-
-        Inertia::flash('toast', [
-            'type' => 'error',
-            'message' => 'Link pembayaran Midtrans belum tersedia. Pastikan MIDTRANS_SERVER_KEY sudah dikonfigurasi atau hubungi admin.',
-        ]);
-
-        return back();
+        return redirect()->route('tenant.subscription.invoices.show', $invoice->id);
     }
 
     public function cancel(Invoice $invoice): RedirectResponse

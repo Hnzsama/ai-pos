@@ -235,43 +235,110 @@ class SubscriptionController extends Controller
         return redirect()->route('tenant.subscription.invoices.show', $invoice->id);
     }
 
-    public function showInvoice(Request $request, Invoice $invoice): Response
+    public function showInvoice(Request $request, Invoice $invoice, MidtransService $midtrans): Response
     {
         $tenant = $request->user()?->tenant;
         abort_if($tenant === null || $invoice->tenant_id !== $tenant->id, 403);
 
         $invoice->load('plan');
-        $method = $invoice->payment_method_code
-            ? PaymentMethod::query()->platform()->where('code', $invoice->payment_method_code)->first()
-            : null;
 
         $paymentMethods = PaymentMethod::query()
             ->platform()
             ->active()
             ->get(['id', 'code', 'name', 'group', 'fee_type', 'fee_value']);
 
+        if (
+            $invoice->status === Invoice::STATUS_PENDING
+            && empty($invoice->va_number)
+            && empty($invoice->qr_code_url)
+            && empty($invoice->bill_key)
+        ) {
+            $fallbackMethod = $invoice->payment_method_code
+                ? $paymentMethods->firstWhere('code', $invoice->payment_method_code)
+                : ($paymentMethods->firstWhere('code', 'qris') ?? $paymentMethods->first());
+
+            if ($fallbackMethod !== null) {
+                $subtotal = (int) ($invoice->subtotal_amount > 0 ? $invoice->subtotal_amount : ($invoice->plan?->price ?? $invoice->amount));
+                $adminFee = $fallbackMethod->calculateFee($subtotal);
+                $grossAmount = $subtotal + $adminFee;
+                $orderId = 'SUB-TEN-'.now()->format('YmdHis').'-'.Str::upper(Str::random(4));
+
+                $charge = $midtrans->chargeCoreApi(
+                    orderId: $orderId,
+                    grossAmount: $grossAmount,
+                    methodCode: $fallbackMethod->code,
+                    itemName: 'Langganan '.($invoice->plan?->name ?? 'Paket AI'),
+                    customer: [
+                        'first_name' => $tenant->owner_name ?: $tenant->name,
+                        'email' => $tenant->email ?: ($request->user()?->email ?? 'tenant@aipos.test'),
+                        'phone' => $tenant->phone ?: '',
+                    ],
+                );
+
+                if ($charge['ok']) {
+                    $expiresAt = ! empty($charge['expiry_time'])
+                        ? Carbon::parse((string) $charge['expiry_time'], 'Asia/Jakarta')->utc()
+                        : now()->addHours(24);
+
+                    $invoice->update([
+                        'invoice_number' => $orderId,
+                        'amount' => $grossAmount,
+                        'subtotal_amount' => $subtotal,
+                        'admin_fee' => $adminFee,
+                        'payment_gateway' => 'midtrans_core',
+                        'payment_type' => $fallbackMethod->group,
+                        'payment_method_code' => $fallbackMethod->code,
+                        'midtrans_order_id' => $orderId,
+                        'midtrans_transaction_id' => $charge['transaction_id'] ?? null,
+                        'midtrans_redirect_url' => null,
+                        'va_number' => $charge['va_number'] ?? null,
+                        'bill_key' => $charge['bill_key'] ?? null,
+                        'biller_code' => $charge['biller_code'] ?? null,
+                        'qr_code_url' => $charge['qr_code_url'] ?? null,
+                        'qr_string' => $charge['qr_string'] ?? null,
+                        'payment_expires_at' => $expiresAt,
+                        'midtrans_status' => $charge['transaction_status'] ?? 'pending',
+                        'due_at' => $expiresAt,
+                    ]);
+
+                    Subscription::withoutGlobalScopes()
+                        ->where('id', $invoice->subscription_id)
+                        ->update(['amount_paid' => $grossAmount]);
+
+                    $invoice->refresh()->load('plan');
+                }
+            }
+        }
+
+        $method = $invoice->payment_method_code
+            ? PaymentMethod::query()->platform()->where('code', $invoice->payment_method_code)->first()
+            : null;
+
         return Inertia::render('tenant/subscription/payment', [
             'invoice' => [
                 'id' => $invoice->id,
                 'invoice_number' => $invoice->invoice_number,
-                'plan_name' => $invoice->plan?->name ?? 'Paket AI',
-                'plan_duration_days' => (int) ($invoice->plan?->duration_days ?? 30),
-                'plan_ai_quota' => (int) ($invoice->plan?->ai_quota ?? 0),
-                'subtotal_amount' => (int) ($invoice->subtotal_amount > 0 ? $invoice->subtotal_amount : $invoice->amount),
-                'admin_fee' => (int) $invoice->admin_fee,
-                'amount' => (int) $invoice->amount,
                 'status' => $invoice->status,
+                'midtrans_status' => $invoice->midtrans_status,
                 'payment_type' => $invoice->payment_type,
                 'payment_method_code' => $invoice->payment_method_code,
                 'payment_method_name' => $method?->name ?? strtoupper(str_replace('_', ' ', (string) $invoice->payment_method_code)),
+                'subtotal_amount' => (int) ($invoice->subtotal_amount > 0 ? $invoice->subtotal_amount : $invoice->amount),
+                'admin_fee' => (int) $invoice->admin_fee,
+                'amount' => (int) $invoice->amount,
                 'va_number' => $invoice->va_number,
                 'bill_key' => $invoice->bill_key,
                 'biller_code' => $invoice->biller_code,
-                'qr_code_url' => $invoice->qr_code_url,
+                'qr_url' => $invoice->qr_code_url,
                 'qr_string' => $invoice->qr_string,
                 'payment_expires_at' => $invoice->payment_expires_at?->toIso8601String(),
                 'paid_at' => $invoice->paid_at?->toIso8601String(),
                 'created_at' => $invoice->created_at?->toIso8601String(),
+                'plan' => [
+                    'name' => $invoice->plan?->name ?? 'Paket AI',
+                    'duration_days' => (int) ($invoice->plan?->duration_days ?? 30),
+                    'ai_quota' => (int) ($invoice->plan?->ai_quota ?? 0),
+                ],
             ],
             'paymentMethods' => $paymentMethods,
         ]);
