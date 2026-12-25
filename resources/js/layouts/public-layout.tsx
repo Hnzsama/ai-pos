@@ -1,16 +1,10 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ArrowRight, CreditCard, Menu, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CreditCard, ShieldCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { PublicMobileMenu } from '@/components/public-mobile-menu';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-    Sheet,
-    SheetContent,
-    SheetHeader,
-    SheetTitle,
-    SheetTrigger,
-} from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { dashboard, login, register } from '@/routes';
 import type { User } from '@/types/auth';
@@ -105,59 +99,7 @@ export default function PublicLayout({
                             </>
                         )}
 
-                        <Sheet>
-                            <SheetTrigger asChild>
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="size-9 rounded-lg lg:hidden"
-                                    aria-label="Buka menu navigasi"
-                                >
-                                    <Menu className="size-5" />
-                                </Button>
-                            </SheetTrigger>
-                            <SheetContent side="right" className="w-72">
-                                <SheetHeader className="text-left">
-                                    <SheetTitle className="flex items-center gap-2">
-                                        <img
-                                            src="/favicon.svg"
-                                            alt="Inventrack"
-                                            className="size-7 rounded-lg object-cover"
-                                        />
-                                        Inventrack
-                                    </SheetTitle>
-                                </SheetHeader>
-                                <div className="mt-6 flex flex-col gap-1 px-4">
-                                    <Button
-                                        asChild
-                                        variant="ghost"
-                                        className="h-11 justify-start rounded-lg text-sm"
-                                    >
-                                        <Link href="/">Beranda</Link>
-                                    </Button>
-                                    {navLinks.map((item) => (
-                                        <Button
-                                            key={item.href}
-                                            asChild
-                                            variant="ghost"
-                                            className={cn(
-                                                'h-11 justify-start rounded-lg text-sm',
-                                                isActive(item.href) && 'bg-primary/10 font-semibold text-primary',
-                                            )}
-                                        >
-                                            <Link href={item.href}>{item.label}</Link>
-                                        </Button>
-                                    ))}
-                                    <Button
-                                        asChild
-                                        variant="ghost"
-                                        className="h-11 justify-start rounded-lg text-sm"
-                                    >
-                                        <Link href="/invoice/verify">Verifikasi Invoice</Link>
-                                    </Button>
-                                </div>
-                            </SheetContent>
-                        </Sheet>
+                        <PublicMobileMenu triggerClassName="lg:hidden" />
                     </div>
                 </div>
             </header>

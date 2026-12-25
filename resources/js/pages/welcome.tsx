@@ -28,6 +28,7 @@ import {
     Zap,
 } from 'lucide-react';
 import { Bar, BarChart, XAxis } from 'recharts';
+import { PublicMobileMenu } from '@/components/public-mobile-menu';
 import { ThemeToggle } from '@/components/theme-toggle';
 import {
     Accordion,
@@ -507,64 +508,7 @@ export default function Welcome({
                             )}
 
                             {/* Mobile Hamburger Menu */}
-                            <Sheet>
-                                <SheetTrigger asChild>
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        className="size-9 rounded-lg md:hidden"
-                                        aria-label="Buka menu navigasi"
-                                    >
-                                        <Menu className="size-5" />
-                                    </Button>
-                                </SheetTrigger>
-                                <SheetContent side="right" className="w-72">
-                                    <SheetHeader className="text-left">
-                                        <SheetTitle className="flex items-center gap-2">
-                                            <img
-                                                src="/favicon.svg"
-                                                alt="Inventrack"
-                                                className="size-7 rounded-lg object-cover"
-                                            />
-                                            Inventrack
-                                        </SheetTitle>
-                                    </SheetHeader>
-                                    <div className="mt-6 flex flex-col gap-1 px-4">
-                                        {[
-                                            { label: 'Fitur Utama', href: '/fitur' },
-                                            { label: 'Ulasan Pelanggan', href: '/ulasan' },
-                                            { label: 'Paket & Harga', href: '/paket' },
-                                            { label: 'FAQ', href: '/faq' },
-                                            { label: 'Panduan Pengguna', href: '/panduan' },
-                                            { label: 'Kontak', href: '/kontak' },
-                                        ].map((link) => (
-                                            <Button
-                                                key={link.href}
-                                                asChild
-                                                variant="ghost"
-                                                className="h-11 justify-start rounded-lg text-sm"
-                                            >
-                                                <Link href={link.href}>{link.label}</Link>
-                                            </Button>
-                                        ))}
-                                        <Separator className="my-3" />
-                                        {auth.user ? (
-                                            <Button asChild className="h-11 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
-                                                <Link href={dashboard()}>Buka Dashboard</Link>
-                                            </Button>
-                                        ) : (
-                                            <div className="flex flex-col gap-2">
-                                                <Button asChild variant="outline" className="h-11 rounded-lg">
-                                                    <Link href={login()}>Masuk</Link>
-                                                </Button>
-                                                <Button asChild className="h-11 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
-                                                    <Link href={register()}>Daftar Toko / Supplier</Link>
-                                                </Button>
-                                            </div>
-                                        )}
-                                    </div>
-                                </SheetContent>
-                            </Sheet>
+                            <PublicMobileMenu triggerClassName="lg:hidden" />
                         </div>
                     </div>
                 </header>
