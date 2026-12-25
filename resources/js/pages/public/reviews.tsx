@@ -396,19 +396,19 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
                             value={filter}
                             onValueChange={(value) => setFilter(value as ReviewCategory)}
                         >
-                            <TabsList className="grid h-auto w-full grid-cols-2 rounded-xl p-1 sm:inline-flex sm:w-auto sm:grid-cols-4">
-                                <TabsTrigger value="all" className="min-h-9 rounded-lg px-3 text-xs sm:text-sm">
+                            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 rounded-xl p-1 sm:inline-flex sm:h-11 sm:w-auto sm:gap-0">
+                                <TabsTrigger value="all" className="h-9 rounded-lg px-3 text-xs font-medium sm:h-full sm:text-sm">
                                     Semua ({reviews.length})
                                 </TabsTrigger>
-                                <TabsTrigger value="tenant" className="min-h-9 gap-1.5 rounded-lg px-3 text-xs sm:text-sm">
+                                <TabsTrigger value="tenant" className="h-9 gap-1.5 rounded-lg px-3 text-xs font-medium sm:h-full sm:text-sm">
                                     <Store className="size-3.5" />
                                     Toko
                                 </TabsTrigger>
-                                <TabsTrigger value="supplier" className="min-h-9 gap-1.5 rounded-lg px-3 text-xs sm:text-sm">
+                                <TabsTrigger value="supplier" className="h-9 gap-1.5 rounded-lg px-3 text-xs font-medium sm:h-full sm:text-sm">
                                     <Truck className="size-3.5" />
                                     Supplier
                                 </TabsTrigger>
-                                <TabsTrigger value="ai" className="min-h-9 gap-1.5 rounded-lg px-3 text-xs sm:text-sm">
+                                <TabsTrigger value="ai" className="h-9 gap-1.5 rounded-lg px-3 text-xs font-medium sm:h-full sm:text-sm">
                                     <Camera className="size-3.5" />
                                     AI Scan
                                 </TabsTrigger>

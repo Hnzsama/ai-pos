@@ -295,16 +295,16 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
                     </div>
                     <Tabs defaultValue="tenant" className="space-y-5">
                         <div className="flex justify-center">
-                            <TabsList className="grid h-auto w-full max-w-lg grid-cols-3 rounded-xl p-1">
-                                <TabsTrigger value="tenant" className="min-h-10 gap-1.5 rounded-lg text-xs sm:text-sm">
+                            <TabsList className="grid h-11 w-full max-w-lg grid-cols-3 rounded-xl p-1">
+                                <TabsTrigger value="tenant" className="h-full gap-1.5 rounded-lg text-xs font-medium sm:text-sm">
                                     <Store className="size-4 shrink-0" />
                                     <span className="truncate">Tenant Toko</span>
                                 </TabsTrigger>
-                                <TabsTrigger value="supplier" className="min-h-10 gap-1.5 rounded-lg text-xs sm:text-sm">
+                                <TabsTrigger value="supplier" className="h-full gap-1.5 rounded-lg text-xs font-medium sm:text-sm">
                                     <Truck className="size-4 shrink-0" />
                                     <span className="truncate">Supplier</span>
                                 </TabsTrigger>
-                                <TabsTrigger value="admin" className="min-h-10 gap-1.5 rounded-lg text-xs sm:text-sm">
+                                <TabsTrigger value="admin" className="h-full gap-1.5 rounded-lg text-xs font-medium sm:text-sm">
                                     <ShieldCheck className="size-4 shrink-0" />
                                     <span className="truncate">Admin SaaS</span>
                                 </TabsTrigger>

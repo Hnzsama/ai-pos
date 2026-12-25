@@ -139,7 +139,7 @@ function PlanGrid({ plans }: { plans: PlanItem[] }) {
                         className={cn(
                             'relative flex flex-col transition-all hover:shadow-md',
                             isRecommended
-                                ? 'border-primary bg-gradient-to-b from-primary/[0.06] via-card to-card shadow-md ring-1 ring-primary/20 md:-mt-2 md:mb-0'
+                                ? 'border-primary bg-gradient-to-b from-primary/[0.06] via-card to-card shadow-md ring-1 ring-primary/20'
                                 : 'hover:border-primary/40',
                         )}
                     >
@@ -404,15 +404,15 @@ export default function PricingPage({
                 <Tabs
                     value={activeRole}
                     onValueChange={(value) => setActiveRole(value as RoleTab)}
-                    className="space-y-8"
+                    className="space-y-12"
                 >
                     <div className="flex justify-center">
-                        <TabsList className="grid h-auto w-full max-w-sm grid-cols-2 rounded-xl p-1">
-                            <TabsTrigger value="tenant" className="min-h-11 gap-2 rounded-lg font-medium">
+                        <TabsList className="grid h-11 w-full max-w-sm grid-cols-2 rounded-xl p-1">
+                            <TabsTrigger value="tenant" className="h-full gap-2 rounded-lg text-sm font-medium">
                                 <Store className="size-4" />
                                 Tenant / Toko
                             </TabsTrigger>
-                            <TabsTrigger value="supplier" className="min-h-11 gap-2 rounded-lg font-medium">
+                            <TabsTrigger value="supplier" className="h-full gap-2 rounded-lg text-sm font-medium">
                                 <Truck className="size-4" />
                                 Supplier Grosir
                             </TabsTrigger>
