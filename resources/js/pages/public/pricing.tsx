@@ -504,9 +504,9 @@ export default function PricingPage({
                 <Separator />
 
                 {/* Quick Pricing FAQ */}
-                <section className="mx-auto max-w-3xl space-y-5">
-                    <div className="space-y-1 text-center">
-                        <Badge variant="outline" className="gap-1.5 text-[11px]">
+                <section className="mx-auto max-w-3xl space-y-6">
+                    <div className="flex flex-col items-center gap-2.5 text-center">
+                        <Badge variant="outline" className="gap-1.5 px-3 py-1 text-[11px]">
                             <HelpCircle className="size-3.5 text-primary" />
                             Pertanyaan Seputar Paket
                         </Badge>
@@ -518,7 +518,7 @@ export default function PricingPage({
                             <AccordionItem
                                 key={item.q}
                                 value={`pfaq-${idx}`}
-                                className="rounded-xl border bg-card px-4 sm:px-5"
+                                className="rounded-xl border bg-card px-4 last:border-b sm:px-5"
                             >
                                 <AccordionTrigger className="py-4 text-left text-sm font-semibold hover:no-underline">
                                     {item.q}
@@ -532,7 +532,7 @@ export default function PricingPage({
                 </section>
 
                 {/* Bottom CTA */}
-                <Card className="border-primary/20 bg-primary/5">
+                <Card className="gap-0 border-primary/20 bg-primary/5 py-0">
                     <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
                         <div className="space-y-1">
                             <h2 className="text-lg font-bold sm:text-xl">

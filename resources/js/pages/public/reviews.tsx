@@ -471,7 +471,7 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
                 </section>
 
                 {/* CTA Card */}
-                <Card className="border-primary/20 bg-primary/5">
+                <Card className="gap-0 border-primary/20 bg-primary/5 py-0">
                     <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
                         <div className="space-y-1">
                             <h2 className="text-lg font-bold sm:text-xl">

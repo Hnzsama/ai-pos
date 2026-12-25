@@ -428,7 +428,7 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
                 </section>
 
                 {/* Bottom Trust Strip */}
-                <Card className="border-primary/20 bg-primary/5">
+                <Card className="gap-0 border-primary/20 bg-primary/5 py-0">
                     <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
                         <div className="space-y-2">
                             <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-primary">
