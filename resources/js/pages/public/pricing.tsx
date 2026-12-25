@@ -282,32 +282,57 @@ function ComparisonTable({ plans, role }: { plans: PlanItem[]; role: RoleTab }) 
                   },
               ];
 
+    const recommendedIdx = plans.findIndex((p) => p.slug.includes('pro'));
+
     return (
-        <Card className="overflow-hidden">
-            <div className="border-b px-5 py-4 sm:px-6">
-                <h2 className="text-lg font-bold tracking-tight">Perbandingan Fitur Lengkap</h2>
-                <p className="text-xs text-muted-foreground sm:text-sm">
+        <Card className="gap-0 overflow-hidden p-0">
+            <CardHeader className="border-b bg-muted/20 px-6 py-5">
+                <CardTitle className="text-lg font-bold tracking-tight">
+                    Perbandingan Fitur Lengkap
+                </CardTitle>
+                <CardDescription className="text-xs sm:text-sm">
                     Bandingkan fasilitas setiap paket {role === 'tenant' ? 'Tenant / Toko' : 'Supplier Grosir'} secara berdampingan.
-                </p>
-            </div>
+                </CardDescription>
+            </CardHeader>
             <div className="overflow-x-auto">
                 <Table>
                     <TableHeader>
-                        <TableRow className="bg-muted/30">
-                            <TableHead className="min-w-[220px]">Fitur</TableHead>
-                            {plans.map((p) => (
-                                <TableHead key={p.id} className="min-w-[130px] text-center font-semibold">
-                                    {p.name}
+                        <TableRow className="bg-muted/30 hover:bg-muted/30">
+                            <TableHead className="min-w-[240px] px-6 py-3.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                                Fitur
+                            </TableHead>
+                            {plans.map((p, idx) => (
+                                <TableHead
+                                    key={p.id}
+                                    className={cn(
+                                        'min-w-[140px] px-4 py-3.5 text-center font-semibold',
+                                        idx === recommendedIdx && 'bg-primary/[0.06] text-primary',
+                                    )}
+                                >
+                                    <div className="flex flex-col items-center gap-0.5">
+                                        <span>{p.name}</span>
+                                        <span className="text-[11px] font-normal text-muted-foreground">
+                                            {formatRupiah(p.price)}
+                                        </span>
+                                    </div>
                                 </TableHead>
                             ))}
                         </TableRow>
                     </TableHeader>
                     <TableBody>
                         {rows.map((row) => (
-                            <TableRow key={row.label}>
-                                <TableCell className="text-sm font-medium">{row.label}</TableCell>
+                            <TableRow key={row.label} className="hover:bg-muted/20">
+                                <TableCell className="px-6 py-3.5 text-sm font-medium">
+                                    {row.label}
+                                </TableCell>
                                 {row.values.map((val, idx) => (
-                                    <TableCell key={idx} className="text-center">
+                                    <TableCell
+                                        key={idx}
+                                        className={cn(
+                                            'px-4 py-3.5 text-center',
+                                            idx === recommendedIdx && 'bg-primary/[0.04]',
+                                        )}
+                                    >
                                         {val === true ? (
                                             <span className="inline-flex size-6 items-center justify-center rounded-full bg-primary/10 text-primary">
                                                 <Check className="size-3.5" />
@@ -315,7 +340,10 @@ function ComparisonTable({ plans, role }: { plans: PlanItem[]; role: RoleTab }) 
                                         ) : val === false ? (
                                             <Minus className="mx-auto size-4 text-muted-foreground/40" />
                                         ) : (
-                                            <Badge variant="secondary" className="bg-primary/10 text-[11px] font-semibold text-primary">
+                                            <Badge
+                                                variant="secondary"
+                                                className="bg-primary/10 text-[11px] font-semibold text-primary"
+                                            >
                                                 {val}
                                             </Badge>
                                         )}
