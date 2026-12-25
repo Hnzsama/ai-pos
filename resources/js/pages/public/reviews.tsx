@@ -269,7 +269,7 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
                     </div>
 
                     {/* Rating Summary & Breakdown */}
-                    <Card className="mx-auto max-w-4xl border-border/80 bg-card/95 shadow-sm backdrop-blur-sm">
+                    <Card className="mx-auto max-w-4xl gap-0 border-border/80 bg-card/95 py-0 shadow-sm backdrop-blur-sm">
                         <CardContent className="grid gap-6 p-6 md:grid-cols-12 md:items-center md:p-8">
                             <div className="flex flex-col items-center justify-center gap-2 text-center md:col-span-4 md:border-r md:pr-6">
                                 <p className="text-5xl font-bold tracking-tight text-foreground">
@@ -315,7 +315,7 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
                     {stats.map((item) => {
                         const Icon = item.icon;
                         return (
-                            <Card key={item.label} className="transition-colors hover:border-primary/40">
+                            <Card key={item.label} className="gap-0 py-0 transition-colors hover:border-primary/40">
                                 <CardContent className="flex flex-col items-center gap-1.5 p-5 text-center">
                                     <div className="mb-1 flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                                         <Icon className="size-4.5" />
@@ -332,7 +332,7 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
 
                 {/* Featured Story */}
                 <section>
-                    <Card className="overflow-hidden border-primary/25 bg-gradient-to-br from-primary/5 via-card to-card">
+                    <Card className="gap-0 overflow-hidden border-primary/25 bg-gradient-to-br from-primary/5 via-card to-card py-0">
                         <CardContent className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
                             <div className="space-y-4 lg:col-span-8">
                                 <div className="flex flex-wrap items-center gap-2">
