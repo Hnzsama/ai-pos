@@ -141,12 +141,12 @@ export default function TenantLayout({ children }: { children: ReactNode }) {
                         collapsed ? 'justify-center px-2' : 'gap-2.5 px-4',
                     )}
                 >
-                    <div
-                        className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs"
+                    <img
+                        src="/favicon.svg"
+                        alt={tenant?.name ?? 'Inventrack'}
                         title={tenant?.name ?? 'Toko Saya'}
-                    >
-                        <Store className="size-4.5" />
-                    </div>
+                        className="size-9 shrink-0 rounded-xl object-contain shadow-xs"
+                    />
                     {!collapsed && (
                         <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-bold leading-tight tracking-tight">
