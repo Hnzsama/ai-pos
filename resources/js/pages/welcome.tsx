@@ -468,6 +468,9 @@ export default function Welcome({
                             <Button asChild variant="ghost" size="sm">
                                 <a href="#faq">FAQ</a>
                             </Button>
+                            <Button asChild variant="ghost" size="sm">
+                                <Link href="/panduan">Panduan</Link>
+                            </Button>
                         </nav>
 
                         <div className="flex items-center gap-1.5 sm:gap-2">
@@ -529,6 +532,7 @@ export default function Welcome({
                                             { label: 'Ulasan Pelanggan', href: '#ulasan' },
                                             { label: 'Paket & Harga', href: '#paket' },
                                             { label: 'FAQ', href: '#faq' },
+                                            { label: 'Panduan Pengguna', href: '/panduan' },
                                         ].map((link) => (
                                             <Button
                                                 key={link.href}
@@ -1731,6 +1735,11 @@ export default function Welcome({
                                         <a href="#faq" className="transition-colors hover:text-foreground">
                                             FAQ
                                         </a>
+                                    </li>
+                                    <li>
+                                        <Link href="/panduan" className="transition-colors hover:text-foreground">
+                                            Panduan Pengguna
+                                        </Link>
                                     </li>
                                 </ul>
                             </div>
