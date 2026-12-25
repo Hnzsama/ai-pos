@@ -219,8 +219,7 @@ class SubscriptionController extends Controller
                 'va_number' => $charge['va_number'] ?? null,
                 'bill_key' => $charge['bill_key'] ?? null,
                 'biller_code' => $charge['biller_code'] ?? null,
-                'qr_code_url' => $charge['qr_code_url'] ?? null,
-                'qr_string' => $charge['qr_string'] ?? null,
+                'qr_url' => $charge['qr_url'] ?? null,
                 'payment_expires_at' => $expiresAt,
                 'midtrans_status' => $charge['transaction_status'] ?? 'pending',
                 'due_at' => $expiresAt,
@@ -250,7 +249,7 @@ class SubscriptionController extends Controller
         if (
             $invoice->status === Invoice::STATUS_PENDING
             && empty($invoice->va_number)
-            && empty($invoice->qr_code_url)
+            && empty($invoice->qr_url)
             && empty($invoice->bill_key)
         ) {
             $fallbackMethod = $invoice->payment_method_code
@@ -294,8 +293,7 @@ class SubscriptionController extends Controller
                         'va_number' => $charge['va_number'] ?? null,
                         'bill_key' => $charge['bill_key'] ?? null,
                         'biller_code' => $charge['biller_code'] ?? null,
-                        'qr_code_url' => $charge['qr_code_url'] ?? null,
-                        'qr_string' => $charge['qr_string'] ?? null,
+                        'qr_url' => $charge['qr_url'] ?? null,
                         'payment_expires_at' => $expiresAt,
                         'midtrans_status' => $charge['transaction_status'] ?? 'pending',
                         'due_at' => $expiresAt,
@@ -329,8 +327,7 @@ class SubscriptionController extends Controller
                 'va_number' => $invoice->va_number,
                 'bill_key' => $invoice->bill_key,
                 'biller_code' => $invoice->biller_code,
-                'qr_url' => $invoice->qr_code_url,
-                'qr_string' => $invoice->qr_string,
+                'qr_url' => $invoice->qr_url,
                 'payment_expires_at' => $invoice->payment_expires_at?->toIso8601String(),
                 'paid_at' => $invoice->paid_at?->toIso8601String(),
                 'created_at' => $invoice->created_at?->toIso8601String(),
@@ -367,10 +364,6 @@ class SubscriptionController extends Controller
             Inertia::flash('toast', ['type' => 'error', 'message' => 'Metode pembayaran tidak tersedia.']);
 
             return back();
-        }
-
-        if ($invoice->midtrans_order_id) {
-            $midtrans->cancelTransaction($invoice->midtrans_order_id);
         }
 
         $invoice->load('plan');
@@ -418,8 +411,7 @@ class SubscriptionController extends Controller
                 'va_number' => $charge['va_number'] ?? null,
                 'bill_key' => $charge['bill_key'] ?? null,
                 'biller_code' => $charge['biller_code'] ?? null,
-                'qr_code_url' => $charge['qr_code_url'] ?? null,
-                'qr_string' => $charge['qr_string'] ?? null,
+                'qr_url' => $charge['qr_url'] ?? null,
                 'payment_expires_at' => $expiresAt,
                 'midtrans_status' => $charge['transaction_status'] ?? 'pending',
                 'due_at' => $expiresAt,
@@ -451,14 +443,14 @@ class SubscriptionController extends Controller
             return response()->json(['status' => $invoice->status, 'activated' => false]);
         }
 
-        $result = $midtrans->checkTransactionStatus($invoice->midtrans_order_id);
-        if (! $result['ok']) {
-            return response()->json(['status' => 'pending', 'activated' => false]);
+        $res = $midtrans->checkTransactionStatus($invoice->midtrans_order_id);
+        $txStatus = (string) ($res['transaction_status'] ?? '');
+
+        if ($txStatus === '') {
+            return response()->json(['status' => $invoice->status, 'midtrans_status' => $invoice->midtrans_status, 'activated' => false]);
         }
 
-        $txStatus = (string) ($result['transaction_status'] ?? 'pending');
-        $fraudStatus = (string) ($result['fraud_status'] ?? '');
-
+        $fraudStatus = (string) ($res['fraud_status'] ?? 'accept');
         $isPaid = $txStatus === 'settlement' || ($txStatus === 'capture' && ($fraudStatus === '' || $fraudStatus === 'accept'));
 
         if ($isPaid) {
