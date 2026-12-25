@@ -17,11 +17,12 @@ import {
     Store,
     Truck,
 } from 'lucide-react';
-import PublicLayout from '@/layouts/public-layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import PublicLayout from '@/layouts/public-layout';
 import { register } from '@/routes';
 
 const coreFeatures = [
@@ -29,6 +30,7 @@ const coreFeatures = [
         icon: Camera,
         title: 'AI Camera Stock Recognition',
         tag: 'Unggulan',
+        outcome: 'Restok hingga 5× lebih cepat',
         description:
             'Foto tumpukan barang masuk atau keluar sekaligus. AI otomatis mengenali produk terhadap katalog dan mengisi keranjang restok secara instan.',
     },
@@ -36,6 +38,7 @@ const coreFeatures = [
         icon: ShoppingCart,
         title: 'Kasir POS Mobile-First',
         tag: 'Kasir',
+        outcome: 'Rata-rata checkout 18 detik',
         description:
             'Nyaman dipakai satu tangan di HP maupun tablet. Mendukung multi-satuan jual, diskon nominal/persen, pajak, kembalian otomatis, dan struk PDF 80mm.',
     },
@@ -43,6 +46,7 @@ const coreFeatures = [
         icon: Package,
         title: 'Multi-Satuan & Pecahan',
         tag: 'Inventori',
+        outcome: '1 SKU untuk ecer & grosir',
         description:
             'Jual 1 sachet, 1 renceng (×10), 1 dus (×120), atau ½ kg (×0.5) dari satu produk yang sama. Stok dasar terpotong akurat sesuai konversi.',
     },
@@ -50,6 +54,7 @@ const coreFeatures = [
         icon: AlertTriangle,
         title: 'Alert Stok Kritikal Otomatis',
         tag: 'Otomasi',
+        outcome: 'Cegah kehabisan stok laris',
         description:
             'Notifikasi real-time saat stok menyentuh batas minimum, lengkap dengan tombol Restock cepat dan pesan ulang langsung ke WhatsApp supplier.',
     },
@@ -57,6 +62,7 @@ const coreFeatures = [
         icon: ClipboardCheck,
         title: 'Stok Opname & Kartu Stok',
         tag: 'Akurat',
+        outcome: 'Audit transparan permanen',
         description:
             'Audit stok fisik vs sistem lewat alur Draft & Finalize. Setiap mutasi tercatat permanen dengan referensi dan tidak pernah tertimpa diam-diam.',
     },
@@ -64,8 +70,32 @@ const coreFeatures = [
         icon: BarChart3,
         title: 'Laba Rugi & Margin Historis',
         tag: 'Keuangan',
+        outcome: 'Snapshot HPP presisi',
         description:
-            'Snapshot HPP & harga jual di setiap transaksi memastikan laporan margin per item, biaya operasional (termasuk PO), dan laba bersih selalu presisi.',
+            'Snapshot HPP & harga jual di setiap transaksi memastikan laporan margin per item, biaya operasional (termasuk PO), dan laba bersih selalu akurat.',
+    },
+];
+
+const ecosystemSteps = [
+    {
+        step: '1',
+        title: 'Pesan PO dari Katalog',
+        desc: 'Toko memilih produk grosir supplier terdaftar beserta satuan kemasan.',
+    },
+    {
+        step: '2',
+        title: 'Ongkir Otomatis (OSRM)',
+        desc: 'Jarak gudang ke toko dihitung otomatis dari titik koordinat peta.',
+    },
+    {
+        step: '3',
+        title: 'Cocokkan & Terima Stok',
+        desc: 'Saat barang tiba, toko mencocokkan isi per kemasan ke stok toko atau produk baru.',
+    },
+    {
+        step: '4',
+        title: 'Invoice QR & Pengeluaran',
+        desc: 'Invoice PDF terverifikasi QR terbit & pengeluaran PO tercatat otomatis.',
     },
 ];
 
@@ -89,6 +119,17 @@ const supplierHighlights = [
     'Tagihan & pelacakan tempo piutang per toko langganan',
     'Dukungan toko manual via WhatsApp untuk pelanggan yang belum terdaftar',
     'Konfigurasi Midtrans mandiri (VA, QRIS) lengkap dengan panduan URL webhook',
+];
+
+const adminHighlights = [
+    'Dashboard eksekutif SaaS dengan filter linimasa & metrik MRR real-time',
+    'Kelola Tenant Toko, Supplier Grosir, dan daftar Pengguna terpadu',
+    'Aktivasi langganan otomatis Midtrans + opsi Assign Manual & Struk PDF',
+    'Manajemen Invoice Platform, Laporan SaaS, dan export CSV UTF-8',
+    'Atur Paket AI terpisah untuk Tenant maupun Supplier',
+    'Konfigurasi Metode Pembayaran Core API & simulasi biaya admin langsung',
+    'Broadcast pengumuman ke semua, khusus Tenant, atau khusus Supplier',
+    'Monitoring Log Scan AI, Log Aktivitas, dan Status Kesehatan Sistem',
 ];
 
 const comparisons = [
@@ -125,20 +166,36 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
                 {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
             </Head>
 
-            <div className="mx-auto max-w-6xl space-y-14 px-4 py-10 sm:space-y-16 sm:px-6 sm:py-14">
-                {/* Hero */}
-                <section className="max-w-3xl space-y-4">
-                    <Badge variant="secondary" className="gap-1.5 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+            {/* Hero */}
+            <section className="relative overflow-hidden border-b bg-background">
+                <div
+                    className="pointer-events-none absolute inset-0 opacity-[0.4] dark:opacity-[0.18]"
+                    style={{
+                        backgroundImage:
+                            'linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)',
+                        backgroundSize: '44px 44px',
+                        maskImage:
+                            'radial-gradient(ellipse 75% 70% at 50% 25%, black 30%, transparent 100%)',
+                    }}
+                />
+                <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-64 max-w-3xl rounded-full bg-primary/10 blur-3xl" />
+
+                <div className="relative mx-auto max-w-6xl space-y-6 px-4 py-12 text-center sm:px-6 sm:py-16">
+                    <Badge
+                        variant="secondary"
+                        className="gap-1.5 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+                    >
                         <Sparkles className="size-3.5" />
                         Fitur Ekosistem Inventrack
                     </Badge>
-                    <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                        Satu Platform untuk Operasional Toko &amp; Supplier Grosir
+                    <h1 className="mx-auto max-w-4xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+                        Satu Platform untuk Operasional{' '}
+                        <span className="text-primary">Toko &amp; Supplier Grosir</span>
                     </h1>
-                    <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                        Dari kasir POS cepat, pencatatan stok masuk berbasis AI Camera, multi-satuan pecahan, hingga pemesanan PO ke supplier dengan ongkir otomatis dan invoice terverifikasi.
+                    <p className="mx-auto max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                        Dari kasir POS cepat, pencatatan stok masuk berbasis AI Camera, multi-satuan pecahan, hingga pemesanan PO ke supplier dengan ongkir otomatis dan invoice terverifikasi QR.
                     </p>
-                    <div className="flex flex-wrap gap-2.5 pt-1">
+                    <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                         <Button asChild size="sm" className="h-10 rounded-xl px-5">
                             <Link href={register()}>
                                 Mulai Gratis Sekarang
@@ -149,21 +206,28 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
                             <Link href="/panduan">Lihat Panduan Per Menu</Link>
                         </Button>
                     </div>
-                </section>
+                </div>
+            </section>
 
+            <div className="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:space-y-16 sm:px-6 sm:py-16">
                 {/* Core Features Grid */}
                 <section className="space-y-6">
-                    <div className="space-y-1">
-                        <h2 className="text-2xl font-bold tracking-tight">Fitur Unggulan</h2>
-                        <p className="text-sm text-muted-foreground">
-                            Dirancang agar pemilik toko dan supplier menghemat waktu setiap hari.
+                    <div className="space-y-1 text-center">
+                        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                            Fitur Unggulan
+                        </h2>
+                        <p className="mx-auto max-w-xl text-sm text-muted-foreground">
+                            Dirancang agar pemilik toko dan supplier menghemat waktu setiap hari dengan akurasi stok &amp; keuangan terjaga.
                         </p>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {coreFeatures.map((feature) => {
                             const Icon = feature.icon;
                             return (
-                                <Card key={feature.title} className="transition-colors hover:border-primary/40">
+                                <Card
+                                    key={feature.title}
+                                    className="flex flex-col transition-all hover:border-primary/40 hover:shadow-sm"
+                                >
                                     <CardHeader className="space-y-3 pb-2">
                                         <div className="flex items-center justify-between gap-2">
                                             <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -175,10 +239,16 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
                                         </div>
                                         <CardTitle className="text-base">{feature.title}</CardTitle>
                                     </CardHeader>
-                                    <CardContent>
+                                    <CardContent className="flex flex-1 flex-col justify-between gap-4">
                                         <CardDescription className="text-sm leading-relaxed">
                                             {feature.description}
                                         </CardDescription>
+                                        <Badge
+                                            variant="secondary"
+                                            className="w-fit bg-primary/10 text-[11px] font-medium text-primary"
+                                        >
+                                            {feature.outcome}
+                                        </Badge>
                                     </CardContent>
                                 </Card>
                             );
@@ -186,25 +256,60 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
                     </div>
                 </section>
 
-                {/* Role-based Features Tabs */}
+                {/* Ecosystem Flow */}
                 <section className="space-y-5">
-                    <div className="space-y-1">
-                        <h2 className="text-2xl font-bold tracking-tight">Fitur Berdasarkan Peran</h2>
+                    <div className="space-y-1 text-center">
+                        <h2 className="text-2xl font-bold tracking-tight">
+                            Alur Terhubung Toko ↔ Supplier
+                        </h2>
                         <p className="text-sm text-muted-foreground">
-                            Setiap peran mendapatkan alur kerja khusus yang saling terhubung.
+                            Pesan stok grosir langsung dari Inventrack hingga otomatis masuk ke pembukuan toko.
                         </p>
                     </div>
-                    <Tabs defaultValue="tenant" className="space-y-4">
-                        <TabsList className="grid h-auto w-full grid-cols-2 rounded-xl p-1 sm:inline-flex sm:w-auto">
-                            <TabsTrigger value="tenant" className="min-h-10 gap-2 rounded-lg px-4">
-                                <Store className="size-4" />
-                                Tenant / Toko
-                            </TabsTrigger>
-                            <TabsTrigger value="supplier" className="min-h-10 gap-2 rounded-lg px-4">
-                                <Truck className="size-4" />
-                                Supplier Grosir
-                            </TabsTrigger>
-                        </TabsList>
+                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        {ecosystemSteps.map((s) => (
+                            <Card key={s.step}>
+                                <CardContent className="space-y-2 p-5">
+                                    <span className="inline-flex size-8 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary">
+                                        {s.step}
+                                    </span>
+                                    <p className="text-sm font-semibold">{s.title}</p>
+                                    <p className="text-xs leading-relaxed text-muted-foreground">
+                                        {s.desc}
+                                    </p>
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                </section>
+
+                <Separator />
+
+                {/* Role-based Features Tabs */}
+                <section className="space-y-5">
+                    <div className="space-y-1 text-center">
+                        <h2 className="text-2xl font-bold tracking-tight">Fitur Berdasarkan Peran</h2>
+                        <p className="text-sm text-muted-foreground">
+                            Setiap peran mendapatkan alur kerja khusus yang terisolasi rapi dan saling terhubung.
+                        </p>
+                    </div>
+                    <Tabs defaultValue="tenant" className="space-y-5">
+                        <div className="flex justify-center">
+                            <TabsList className="grid h-auto w-full max-w-lg grid-cols-3 rounded-xl p-1">
+                                <TabsTrigger value="tenant" className="min-h-10 gap-1.5 rounded-lg text-xs sm:text-sm">
+                                    <Store className="size-4 shrink-0" />
+                                    <span className="truncate">Tenant Toko</span>
+                                </TabsTrigger>
+                                <TabsTrigger value="supplier" className="min-h-10 gap-1.5 rounded-lg text-xs sm:text-sm">
+                                    <Truck className="size-4 shrink-0" />
+                                    <span className="truncate">Supplier</span>
+                                </TabsTrigger>
+                                <TabsTrigger value="admin" className="min-h-10 gap-1.5 rounded-lg text-xs sm:text-sm">
+                                    <ShieldCheck className="size-4 shrink-0" />
+                                    <span className="truncate">Admin SaaS</span>
+                                </TabsTrigger>
+                            </TabsList>
+                        </div>
 
                         <TabsContent value="tenant">
                             <Card>
@@ -249,15 +354,39 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
                                 </CardContent>
                             </Card>
                         </TabsContent>
+
+                        <TabsContent value="admin">
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle className="flex items-center gap-2 text-lg">
+                                        <ShieldCheck className="size-5 text-primary" />
+                                        Untuk Pengelola Platform (Super Admin)
+                                    </CardTitle>
+                                    <CardDescription>
+                                        Monitoring menyeluruh ekosistem, langganan SaaS, kuota AI, dan kesehatan sistem.
+                                    </CardDescription>
+                                </CardHeader>
+                                <CardContent className="grid gap-3 sm:grid-cols-2">
+                                    {adminHighlights.map((item) => (
+                                        <div key={item} className="flex items-start gap-2.5 text-sm">
+                                            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                                            <span>{item}</span>
+                                        </div>
+                                    ))}
+                                </CardContent>
+                            </Card>
+                        </TabsContent>
                     </Tabs>
                 </section>
 
                 {/* Before vs After */}
                 <section className="space-y-5">
-                    <div className="space-y-1">
-                        <h2 className="text-2xl font-bold tracking-tight">Sebelum vs Sesudah Inventrack</h2>
+                    <div className="space-y-1 text-center">
+                        <h2 className="text-2xl font-bold tracking-tight">
+                            Sebelum vs Sesudah Inventrack
+                        </h2>
                         <p className="text-sm text-muted-foreground">
-                            Dampak nyata langsung terasa di operasional harian.
+                            Perbedaan nyata langsung terasa di operasional harian toko Anda.
                         </p>
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2">
@@ -283,25 +412,25 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
 
                 {/* Bottom Trust Strip */}
                 <Card className="border-primary/20 bg-primary/5">
-                    <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
-                        <div className="space-y-1">
+                    <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
+                        <div className="space-y-2">
                             <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-primary">
                                 <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5" /> Isolasi Multi-Tenant</span>
                                 <span className="inline-flex items-center gap-1"><CreditCard className="size-3.5" /> Midtrans Core API</span>
                                 <span className="inline-flex items-center gap-1"><ReceiptText className="size-3.5" /> QR Verify Invoice</span>
-                                <span className="inline-flex items-center gap-1"><MapPin className="size-3.5" /> Ongkir Jarak OSRM</span>
+                                <span className="inline-flex items-center gap-1"><MapPin className="size-3.5" /> Ongkir OSRM</span>
                                 <span className="inline-flex items-center gap-1"><MessageCircle className="size-3.5" /> Integrasi WA</span>
                             </div>
-                            <h3 className="text-lg font-bold">Siap Mencoba Semua Fiturnya?</h3>
+                            <h3 className="text-lg font-bold sm:text-xl">Siap Mencoba Semua Fiturnya?</h3>
                             <p className="text-sm text-muted-foreground">
                                 Lihat paket yang sesuai atau langsung coba menggunakan akun demo di halaman panduan.
                             </p>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                            <Button asChild size="sm" className="h-10 rounded-xl px-4">
+                            <Button asChild size="sm" className="h-10 rounded-xl px-5">
                                 <Link href="/paket">Lihat Paket &amp; Harga</Link>
                             </Button>
-                            <Button asChild variant="outline" size="sm" className="h-10 rounded-xl px-4">
+                            <Button asChild variant="outline" size="sm" className="h-10 rounded-xl px-5">
                                 <Link href="/panduan#akun-demo">Coba Akun Demo</Link>
                             </Button>
                         </div>
