@@ -1,159 +1,484 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight, MessageSquareQuote, Star } from 'lucide-react';
-import PublicLayout from '@/layouts/public-layout';
+import {
+    ArrowRight,
+    BadgeCheck,
+    Camera,
+    Clock,
+    MessageSquareQuote,
+    Quote,
+    Star,
+    Store,
+    ThumbsUp,
+    TrendingUp,
+    Truck,
+} from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import PublicLayout from '@/layouts/public-layout';
 import { register } from '@/routes';
 
+type ReviewCategory = 'all' | 'tenant' | 'supplier' | 'ai';
+
+type ReviewItem = {
+    name: string;
+    initials: string;
+    role: string;
+    business: string;
+    city: string;
+    type: 'tenant' | 'supplier';
+    usesAi: boolean;
+    plan: string;
+    rating: number;
+    date: string;
+    highlight: string;
+    quote: string;
+};
+
 const stats = [
-    { value: '4.9 / 5', label: 'Rating Kepuasan' },
-    { value: '1.200+', label: 'Toko & Supplier Aktif' },
-    { value: '45.000+', label: 'Scan Barang AI / Bulan' },
-    { value: '99.9%', label: 'Stabilitas Sistem' },
+    { value: '1.200+', label: 'Toko & Supplier Aktif', icon: Store },
+    { value: '45.000+', label: 'Scan Barang AI / Bulan', icon: Camera },
+    { value: '18 dtk', label: 'Rata-rata Proses Kasir', icon: Clock },
+    { value: '99.9%', label: 'Stabilitas Operasional', icon: TrendingUp },
 ];
 
-const testimonials = [
-    {
-        name: 'Budi Santoso',
-        initials: 'BS',
-        role: 'Pemilik Toko Berkah Jaya',
-        city: 'Bandung',
-        plan: 'Pro AI',
-        rating: 5,
-        quote: 'Dulu setiap kulakan sembako butuh hampir 1 jam untuk input satu per satu. Sekarang tinggal foto tumpukan barang, AI langsung mengenali dan saya tinggal cek qty.',
-    },
+const ratingBreakdown = [
+    { star: 5, percent: 89, count: 285 },
+    { star: 4, percent: 8, count: 26 },
+    { star: 3, percent: 2, count: 6 },
+    { star: 2, percent: 1, count: 2 },
+    { star: 1, percent: 0, count: 1 },
+];
+
+const featuredReview = {
+    name: 'Budi Santoso',
+    initials: 'BS',
+    role: 'Pemilik',
+    business: 'Toko Berkah Jaya',
+    city: 'Bandung',
+    plan: 'Pro AI',
+    quote: 'Dulu setiap kulakan sembako saya butuh hampir 1 jam untuk mencatat barang masuk satu per satu di buku. Sekarang tinggal foto tumpukan barang pakai kamera HP — AI langsung mengenali produk ke katalog dan saya tinggal cek jumlahnya. Laporan laba rugi dan margin juga jauh lebih akurat karena HPP terekam otomatis.',
+    impacts: [
+        { label: 'Waktu Restok', value: '5× Lebih Cepat' },
+        { label: 'Akurasi Stok', value: '99%' },
+        { label: 'Selisih Opname', value: 'Turun 80%' },
+    ],
+};
+
+const reviews: ReviewItem[] = [
     {
         name: 'Siti Aminah',
         initials: 'SA',
-        role: 'Owner Warung Maju Mandiri',
+        role: 'Owner',
+        business: 'Warung Maju Mandiri',
         city: 'Surabaya',
+        type: 'tenant',
+        usesAi: true,
         plan: 'Basic → Pro AI',
         rating: 5,
+        date: 'Des 2026',
+        highlight: 'Nyaman satu tangan di HP',
         quote: 'Tampilannya di HP enak banget dipakai satu tangan. Notifikasi stok kritikal yang langsung nyambung ke WA supplier bikin barang terlaris nggak pernah kosong lagi.',
     },
     {
         name: 'Hendra Wijaya',
         initials: 'HW',
-        role: 'Direktur CV Sumber Pangan',
+        role: 'Direktur',
+        business: 'CV Sumber Pangan Nusantara',
         city: 'Surabaya',
+        type: 'supplier',
+        usesAi: true,
         plan: 'Supplier Pro AI',
         rating: 5,
+        date: 'Des 2026',
+        highlight: 'Ongkir otomatis akurat',
         quote: 'Katalog multi-satuan kemasan dan kalkulasi ongkir otomatis dari peta sangat membantu tim kami memproses puluhan PO toko setiap minggu tanpa salah hitung.',
     },
     {
         name: 'Dewi Lestari',
         initials: 'DL',
-        role: 'Pemilik Toko Kemasan Lestari',
+        role: 'Pemilik',
+        business: 'Toko Kemasan Lestari',
         city: 'Yogyakarta',
+        type: 'tenant',
+        usesAi: true,
         plan: 'Pro AI',
         rating: 5,
-        quote: 'Stok opname bulanan jauh lebih tenang karena setiap selisih langsung tercatat di kartu stok. Langganannya juga praktis lewat QRIS langsung di halaman.',
+        date: 'Nov 2026',
+        highlight: 'Opname jauh lebih tenang',
+        quote: 'Stok opname bulanan jauh lebih tenang karena setiap selisih langsung tercatat di kartu stok. Langganannya juga praktis lewat QRIS langsung di halaman tanpa pindah situs.',
     },
     {
         name: 'Rizky Pratama',
         initials: 'RP',
-        role: 'Owner Pratama Elektronik',
+        role: 'Owner',
+        business: 'Pratama Elektronik',
         city: 'Jakarta',
+        type: 'tenant',
+        usesAi: true,
         plan: 'Unlimited AI',
         rating: 5,
+        date: 'Nov 2026',
+        highlight: 'Barang & jasa 1 kasir',
         quote: 'Bisa jual barang fisik sekaligus jasa servis dalam satu kasir tanpa jasa ikut memotong stok. Fitur sederhana yang sangat jarang ada di aplikasi kasir lain.',
     },
     {
         name: 'Rina Kartika',
         initials: 'RK',
-        role: 'Manajer PT Bersih Kinclong',
+        role: 'Manajer',
+        business: 'PT Bersih Kinclong Sejahtera',
         city: 'Semarang',
+        type: 'supplier',
+        usesAi: false,
         plan: 'Supplier Gratis',
         rating: 5,
+        date: 'Nov 2026',
+        highlight: 'Invoice QR terpercaya',
         quote: 'Invoice PDF dengan QR verifikasi membuat toko langganan lebih percaya. Piutang tempo juga terpantau rapi dalam satu halaman.',
+    },
+    {
+        name: 'Agus Salim',
+        initials: 'AS',
+        role: 'Pemilik',
+        business: 'Toko Sembako Makmur',
+        city: 'Malang',
+        type: 'tenant',
+        usesAi: false,
+        plan: 'Free / Basic',
+        rating: 5,
+        date: 'Okt 2026',
+        highlight: 'Multi-satuan ½ kg praktis',
+        quote: 'Jual telur dan gula pasir sekarang gampang banget. Ada pilihan 1 kg, ½ kg, sampai ¼ kg di kasir dan stok dasar langsung berkurang sesuai pecahan.',
+    },
+    {
+        name: 'Dedi Kurniawan',
+        initials: 'DK',
+        role: 'Owner',
+        business: 'Toko Plastik & Kemasan Murni',
+        city: 'Surabaya',
+        type: 'supplier',
+        usesAi: true,
+        plan: 'Supplier Pro AI',
+        rating: 4,
+        date: 'Okt 2026',
+        highlight: 'Restok gudang cepat',
+        quote: 'Fitur scan AI barang masuk untuk stok gudang sangat memotong waktu input saat barang dari pabrik datang. Tinggal cek hasil deteksi dan simpan.',
+    },
+    {
+        name: 'Maya Puspita',
+        initials: 'MP',
+        role: 'Owner',
+        business: 'Minimarket Cahaya Pagi',
+        city: 'Bekasi',
+        type: 'tenant',
+        usesAi: true,
+        plan: 'Pro AI',
+        rating: 5,
+        date: 'Okt 2026',
+        highlight: 'Pengeluaran PO rapi',
+        quote: 'Pesanan PO ke supplier otomatis tercatat di pengeluaran dengan kategori khusus. Di akhir bulan tinggal lihat laporan laba bersih tanpa hitung ulang manual.',
+    },
+    {
+        name: 'Anton Prasetyo',
+        initials: 'AP',
+        role: 'Owner',
+        business: 'UD Snack & Biskuit Jaya',
+        city: 'Sidoarjo',
+        type: 'supplier',
+        usesAi: false,
+        plan: 'Supplier Gratis',
+        rating: 5,
+        date: 'Sep 2026',
+        highlight: 'Info isi kemasan jelas',
+        quote: 'Di katalog grosir kami bisa tulis isi per dus/box dengan jelas, jadi toko pelanggan nggak bingung lagi waktu memasukkan barang ke stok mereka sendiri.',
     },
 ];
 
+function Stars({ rating, size = 'sm' }: { rating: number; size?: 'sm' | 'md' }) {
+    const iconClass = size === 'md' ? 'size-4.5' : 'size-3.5';
+    return (
+        <div className="flex items-center gap-0.5 text-primary" aria-label={`Rating ${rating} dari 5`}>
+            {Array.from({ length: 5 }).map((_, idx) => (
+                <Star
+                    key={idx}
+                    className={
+                        idx < rating
+                            ? `${iconClass} fill-current`
+                            : `${iconClass} text-muted-foreground/30`
+                    }
+                />
+            ))}
+        </div>
+    );
+}
+
 export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string }) {
+    const [filter, setFilter] = useState<ReviewCategory>('all');
+
+    const filteredReviews = useMemo(() => {
+        if (filter === 'tenant') return reviews.filter((r) => r.type === 'tenant');
+        if (filter === 'supplier') return reviews.filter((r) => r.type === 'supplier');
+        if (filter === 'ai') return reviews.filter((r) => r.usesAi);
+        return reviews;
+    }, [filter]);
+
     return (
         <PublicLayout>
             <Head title="Ulasan Pelanggan — Inventrack">
                 <meta
                     name="description"
-                    content="Cerita dan ulasan nyata dari pemilik toko retail, warung, minimarket, dan supplier grosir yang menggunakan Inventrack setiap hari."
+                    content="Rating 4.9/5 dari 320+ ulasan nyata pemilik toko retail, warung, minimarket, dan supplier grosir yang menggunakan Inventrack setiap hari."
                 />
                 {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
             </Head>
 
-            <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 sm:py-14">
-                <section className="max-w-3xl space-y-4">
-                    <Badge variant="secondary" className="gap-1.5 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
-                        <MessageSquareQuote className="size-3.5" />
-                        Testimoni Pengguna
-                    </Badge>
-                    <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                        Dipercaya Toko Retail &amp; Supplier Grosir
-                    </h1>
-                    <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                        Pengalaman nyata para pelaku usaha UMKM dalam merapikan stok, mempercepat transaksi kasir, dan menyederhanakan pesanan PO bersama Inventrack.
-                    </p>
-                </section>
+            {/* Hero with subtle backdrop */}
+            <section className="relative overflow-hidden border-b bg-background">
+                <div
+                    className="pointer-events-none absolute inset-0 opacity-[0.4] dark:opacity-[0.18]"
+                    style={{
+                        backgroundImage:
+                            'linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)',
+                        backgroundSize: '44px 44px',
+                        maskImage:
+                            'radial-gradient(ellipse 75% 70% at 50% 25%, black 30%, transparent 100%)',
+                    }}
+                />
+                <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-64 max-w-3xl rounded-full bg-primary/10 blur-3xl" />
 
-                <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-                    {stats.map((item) => (
-                        <Card key={item.label}>
-                            <CardContent className="p-5 text-center">
-                                <p className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
-                                    {item.value}
-                                </p>
-                                <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-                                    {item.label}
-                                </p>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </section>
+                <div className="relative mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6 sm:py-16">
+                    <div className="mx-auto max-w-3xl space-y-4 text-center">
+                        <Badge
+                            variant="secondary"
+                            className="gap-1.5 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+                        >
+                            <MessageSquareQuote className="size-3.5" />
+                            4.9 / 5 dari 320+ Ulasan Terverifikasi
+                        </Badge>
+                        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+                            Dipercaya Pemilik Toko &amp;{' '}
+                            <span className="text-primary">Supplier Grosir</span>
+                        </h1>
+                        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                            Simak bagaimana pelaku usaha UMKM di seluruh Indonesia menghemat waktu pencatatan stok, mempercepat transaksi kasir, dan merapikan pesanan PO bersama Inventrack.
+                        </p>
+                    </div>
 
-                <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {testimonials.map((t) => (
-                        <Card key={t.name} className="flex flex-col">
-                            <CardHeader className="pb-3">
-                                <div className="flex items-center justify-between gap-2">
-                                    <div className="flex items-center gap-0.5 text-primary">
-                                        {Array.from({ length: t.rating }).map((_, idx) => (
-                                            <Star key={idx} className="size-3.5 fill-current" />
-                                        ))}
+                    {/* Rating Summary & Breakdown */}
+                    <Card className="mx-auto max-w-4xl border-border/80 bg-card/95 shadow-sm backdrop-blur-sm">
+                        <CardContent className="grid gap-6 p-6 md:grid-cols-12 md:items-center md:p-8">
+                            <div className="flex flex-col items-center justify-center gap-2 text-center md:col-span-4 md:border-r md:pr-6">
+                                <p className="text-5xl font-bold tracking-tight text-foreground">
+                                    4.9
+                                </p>
+                                <Stars rating={5} size="md" />
+                                <p className="text-xs text-muted-foreground">
+                                    Berdasarkan <strong className="text-foreground">320+</strong> ulasan pengguna
+                                </p>
+                                <Badge variant="outline" className="mt-1 gap-1.5 text-[11px]">
+                                    <ThumbsUp className="size-3 text-primary" />
+                                    98% merekomendasikan
+                                </Badge>
+                            </div>
+
+                            <div className="space-y-2.5 md:col-span-8 md:pl-2">
+                                {ratingBreakdown.map((row) => (
+                                    <div key={row.star} className="flex items-center gap-3 text-xs">
+                                        <span className="flex w-10 shrink-0 items-center justify-end gap-1 font-medium text-muted-foreground">
+                                            {row.star}
+                                            <Star className="size-3 fill-primary text-primary" />
+                                        </span>
+                                        <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
+                                            <div
+                                                className="h-full rounded-full bg-primary transition-all duration-500"
+                                                style={{ width: `${row.percent}%` }}
+                                            />
+                                        </div>
+                                        <span className="w-10 shrink-0 text-right tabular-nums text-muted-foreground">
+                                            {row.count}
+                                        </span>
                                     </div>
-                                    <Badge variant="outline" className="text-[11px]">
-                                        {t.plan}
+                                ))}
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
+            </section>
+
+            <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:space-y-14 sm:px-6 sm:py-16">
+                {/* Impact Metrics */}
+                <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+                    {stats.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                            <Card key={item.label} className="transition-colors hover:border-primary/40">
+                                <CardContent className="flex flex-col items-center gap-1.5 p-5 text-center">
+                                    <div className="mb-1 flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                        <Icon className="size-4.5" />
+                                    </div>
+                                    <p className="text-2xl font-bold tracking-tight sm:text-3xl">
+                                        {item.value}
+                                    </p>
+                                    <p className="text-xs text-muted-foreground">{item.label}</p>
+                                </CardContent>
+                            </Card>
+                        );
+                    })}
+                </section>
+
+                {/* Featured Story */}
+                <section>
+                    <Card className="overflow-hidden border-primary/25 bg-gradient-to-br from-primary/5 via-card to-card">
+                        <CardContent className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+                            <div className="space-y-4 lg:col-span-8">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <Badge className="gap-1 bg-primary text-[11px] text-primary-foreground">
+                                        <Quote className="size-3" />
+                                        Kisah Pilihan
+                                    </Badge>
+                                    <Badge variant="outline" className="gap-1 text-[11px]">
+                                        <BadgeCheck className="size-3 text-primary" />
+                                        Pengguna Terverifikasi • {featuredReview.plan}
                                     </Badge>
                                 </div>
-                            </CardHeader>
-                            <CardContent className="flex flex-1 flex-col justify-between gap-5">
-                                <p className="text-sm leading-relaxed text-foreground/90">
-                                    &ldquo;{t.quote}&rdquo;
-                                </p>
-                                <div className="flex items-center gap-3 border-t pt-4">
-                                    <Avatar className="size-9">
-                                        <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
-                                            {t.initials}
+                                <blockquote className="text-base leading-relaxed font-medium text-foreground sm:text-lg">
+                                    &ldquo;{featuredReview.quote}&rdquo;
+                                </blockquote>
+                                <div className="flex items-center gap-3 pt-1">
+                                    <Avatar className="size-11 border border-primary/20">
+                                        <AvatarFallback className="bg-primary/10 text-sm font-bold text-primary">
+                                            {featuredReview.initials}
                                         </AvatarFallback>
                                     </Avatar>
-                                    <div className="min-w-0">
-                                        <p className="truncate text-sm font-semibold">{t.name}</p>
-                                        <p className="truncate text-xs text-muted-foreground">
-                                            {t.role} • {t.city}
+                                    <div>
+                                        <p className="text-sm font-semibold">{featuredReview.name}</p>
+                                        <p className="text-xs text-muted-foreground">
+                                            {featuredReview.role} {featuredReview.business} • {featuredReview.city}
                                         </p>
                                     </div>
                                 </div>
-                            </CardContent>
-                        </Card>
-                    ))}
+                            </div>
+
+                            <div className="grid grid-cols-3 gap-2.5 lg:col-span-4 lg:grid-cols-1 lg:gap-3">
+                                {featuredReview.impacts.map((impact) => (
+                                    <div
+                                        key={impact.label}
+                                        className="rounded-xl border bg-background/80 p-3.5 text-center backdrop-blur-sm lg:flex lg:items-center lg:justify-between lg:text-left"
+                                    >
+                                        <p className="text-[11px] text-muted-foreground sm:text-xs">
+                                            {impact.label}
+                                        </p>
+                                        <p className="mt-0.5 text-sm font-bold text-primary lg:mt-0 lg:text-base">
+                                            {impact.value}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </CardContent>
+                    </Card>
                 </section>
 
-                <Card className="border-primary/20 bg-primary/5">
-                    <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
-                        <div>
-                            <h2 className="text-lg font-bold">Ingin Merasakan Kemudahannya?</h2>
+                {/* Filterable Reviews Grid */}
+                <section className="space-y-6">
+                    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                        <div className="space-y-1">
+                            <h2 className="text-2xl font-bold tracking-tight">Semua Ulasan Pengguna</h2>
                             <p className="text-sm text-muted-foreground">
-                                Daftar gratis tanpa kartu kredit atau coba langsung dengan akun demo kami.
+                                Filter berdasarkan peran usaha atau pengguna fitur AI Camera.
+                            </p>
+                        </div>
+
+                        <Tabs
+                            value={filter}
+                            onValueChange={(value) => setFilter(value as ReviewCategory)}
+                        >
+                            <TabsList className="grid h-auto w-full grid-cols-2 rounded-xl p-1 sm:inline-flex sm:w-auto sm:grid-cols-4">
+                                <TabsTrigger value="all" className="min-h-9 rounded-lg px-3 text-xs sm:text-sm">
+                                    Semua ({reviews.length})
+                                </TabsTrigger>
+                                <TabsTrigger value="tenant" className="min-h-9 gap-1.5 rounded-lg px-3 text-xs sm:text-sm">
+                                    <Store className="size-3.5" />
+                                    Toko
+                                </TabsTrigger>
+                                <TabsTrigger value="supplier" className="min-h-9 gap-1.5 rounded-lg px-3 text-xs sm:text-sm">
+                                    <Truck className="size-3.5" />
+                                    Supplier
+                                </TabsTrigger>
+                                <TabsTrigger value="ai" className="min-h-9 gap-1.5 rounded-lg px-3 text-xs sm:text-sm">
+                                    <Camera className="size-3.5" />
+                                    AI Scan
+                                </TabsTrigger>
+                            </TabsList>
+                        </Tabs>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {filteredReviews.map((t) => (
+                            <Card
+                                key={t.name}
+                                className="flex flex-col transition-all hover:border-primary/40 hover:shadow-sm"
+                            >
+                                <CardHeader className="space-y-3 pb-3">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <Stars rating={t.rating} />
+                                        <span className="text-[11px] text-muted-foreground">{t.date}</span>
+                                    </div>
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        <Badge
+                                            variant="secondary"
+                                            className="bg-primary/10 text-[11px] font-medium text-primary"
+                                        >
+                                            {t.highlight}
+                                        </Badge>
+                                        <Badge variant="outline" className="text-[10px]">
+                                            {t.plan}
+                                        </Badge>
+                                    </div>
+                                </CardHeader>
+
+                                <CardContent className="flex flex-1 flex-col justify-between gap-5">
+                                    <p className="text-sm leading-relaxed text-foreground/90">
+                                        &ldquo;{t.quote}&rdquo;
+                                    </p>
+
+                                    <div className="space-y-3">
+                                        <Separator />
+                                        <div className="flex items-center gap-3">
+                                            <Avatar className="size-9 border">
+                                                <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+                                                    {t.initials}
+                                                </AvatarFallback>
+                                            </Avatar>
+                                            <div className="min-w-0 flex-1">
+                                                <p className="flex items-center gap-1 truncate text-sm font-semibold">
+                                                    {t.name}
+                                                    <BadgeCheck className="size-3.5 shrink-0 text-primary" />
+                                                </p>
+                                                <p className="truncate text-xs text-muted-foreground">
+                                                    {t.business} • {t.city}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                </section>
+
+                {/* CTA Card */}
+                <Card className="border-primary/20 bg-primary/5">
+                    <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
+                        <div className="space-y-1">
+                            <h2 className="text-lg font-bold sm:text-xl">
+                                Giliran Usaha Anda Merasakan Kemudahannya
+                            </h2>
+                            <p className="text-sm text-muted-foreground">
+                                Daftar gratis tanpa kartu kredit, atau jelajahi dulu dengan akun demo di halaman panduan.
                             </p>
                         </div>
                         <div className="flex flex-wrap gap-2">
