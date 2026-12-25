@@ -192,7 +192,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                         {!collapsed && (
                             <div className="min-w-0">
                                 <p className="truncate text-sm font-bold leading-tight tracking-tight">
-                                    AI-POS SaaS
+                                    Inventrack
                                 </p>
                                 <p className="truncate text-[10px] text-muted-foreground">
                                     Super Admin
@@ -284,7 +284,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                                         <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                                             <ShieldCheck className="size-4" />
                                         </span>
-                                        AI-POS Admin
+                                        Inventrack Admin
                                     </SheetTitle>
                                 </SheetHeader>
                                 {renderNavContent(false, () => setSheetOpen(false))}

@@ -19,10 +19,10 @@ type Props = {
 export default function Login({ status, canResetPassword }: Props) {
     return (
         <>
-            <Head title="Masuk — AI-POS SaaS">
+            <Head title="Masuk — Inventrack">
                 <meta
                     name="description"
-                    content="Masuk ke dashboard AI-POS SaaS untuk mengelola kasir POS, stok barang dengan AI Camera, supplier, dan laporan laba rugi toko Anda."
+                    content="Masuk ke dashboard Inventrack untuk mengelola kasir POS, stok barang dengan AI Camera, supplier, dan laporan laba rugi toko Anda."
                 />
                 <meta name="robots" content="index, follow" />
             </Head>

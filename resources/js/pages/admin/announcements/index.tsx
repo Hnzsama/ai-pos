@@ -68,7 +68,7 @@ const quickTemplates = [
     },
     {
         label: 'Fitur Baru',
-        title: 'Pembaruan Fitur AI-POS',
+        title: 'Pembaruan Fitur Inventrack',
         message:
             'Kami telah merilis peningkatan fitur terbaru untuk mempercepat transaksi dan pencatatan stok Anda.',
     },

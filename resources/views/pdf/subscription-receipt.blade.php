@@ -193,7 +193,7 @@
         <tr>
             <td style="width: 58%;">
                 <div class="eyebrow">Invoice Langganan AI</div>
-                <div class="company-name">AI-POS SaaS</div>
+                <div class="company-name">Inventrack</div>
                 <div class="muted">Platform Kasir &amp; Manajemen Stok Berbasis AI</div>
                 <div class="muted">Pembayaran Otomatis via Midtrans Core API</div>
             </td>
@@ -276,11 +276,11 @@
     </table>
 
     <div class="note-box">
-        <strong>Catatan:</strong> Invoice ini merupakan bukti pembayaran sah yang diterbitkan secara otomatis oleh sistem AI-POS SaaS setelah pembayaran terkonfirmasi oleh Midtrans.
+        <strong>Catatan:</strong> Invoice ini merupakan bukti pembayaran sah yang diterbitkan secara otomatis oleh sistem Inventrack setelah pembayaran terkonfirmasi oleh Midtrans.
     </div>
 
     <div class="footer">
-        Invoice ini diterbitkan secara otomatis melalui AI-POS SaaS · Dicetak pada {{ $printedAt }}
+        Invoice ini diterbitkan secara otomatis melalui Inventrack · Dicetak pada {{ $printedAt }}
     </div>
 </body>
 </html>

@@ -106,7 +106,7 @@
         @elseif ($valid && $order)
             <span class="badge valid">✓ DOKUMEN ASLI &amp; TERVERIFIKASI</span>
             <h1>Invoice {{ $order->order_number }}</h1>
-            <p>Checksum MD5 cocok dengan data asli di server AI-POS SaaS.</p>
+            <p>Checksum MD5 cocok dengan data asli di server Inventrack.</p>
             <div class="row">
                 <span class="label">Supplier</span>
                 <span class="val">{{ $order->supplierProfile?->name ?? '-' }}</span>

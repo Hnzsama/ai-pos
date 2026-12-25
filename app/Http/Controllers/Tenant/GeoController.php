@@ -20,7 +20,7 @@ class GeoController extends Controller
 
         try {
             $response = Http::withHeaders([
-                'User-Agent' => 'AI-POS-SaaS/1.0 (https://localhost)',
+                'User-Agent' => 'Inventrack/1.0 (https://localhost)',
                 'Accept-Language' => 'id,en',
             ])
                 ->connectTimeout(5)

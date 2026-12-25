@@ -640,7 +640,7 @@ export default function SupplierStoresIndex({
                             {renderMobileList(
                                 manualStores,
                                 'Belum ada toko manual',
-                                'Simpan kontak toko yang belum terdaftar di AI-POS lengkap dengan lokasi peta & nomor WhatsApp.',
+                                'Simpan kontak toko yang belum terdaftar di Inventrack lengkap dengan lokasi peta & nomor WhatsApp.',
                             )}
                         </div>
                     </TabsContent>
@@ -655,7 +655,7 @@ export default function SupplierStoresIndex({
                             {editing ? 'Edit Toko Manual' : 'Tambah Toko Manual'}
                         </DrawerTitle>
                         <DrawerDescription>
-                            Simpan kontak toko yang belum terdaftar di AI-POS untuk dihubungi langsung lewat WhatsApp.
+                            Simpan kontak toko yang belum terdaftar di Inventrack untuk dihubungi langsung lewat WhatsApp.
                         </DrawerDescription>
                     </DrawerHeader>
 

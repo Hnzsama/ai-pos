@@ -96,7 +96,7 @@ export default function VerifyInvoicePage({
             <Head title={order ? `Verifikasi ${order.order_number}` : 'Verifikasi Keaslian Invoice'}>
                 <meta
                     name="description"
-                    content="Cek keaslian invoice pesanan PO antara toko dan supplier grosir di AI-POS SaaS menggunakan nomor pesanan dan kode verifikasi QR."
+                    content="Cek keaslian invoice pesanan PO antara toko dan supplier grosir di Inventrack menggunakan nomor pesanan dan kode verifikasi QR."
                 />
                 <meta
                     name="robots"
@@ -112,7 +112,7 @@ export default function VerifyInvoicePage({
                                 <Store className="size-4" />
                             </div>
                             <div className="leading-tight">
-                                <p className="text-sm font-bold tracking-tight">AI-POS SaaS</p>
+                                <p className="text-sm font-bold tracking-tight">Inventrack</p>
                                 <p className="text-[10px] text-muted-foreground">Verifikasi Dokumen</p>
                             </div>
                         </Link>
@@ -214,7 +214,7 @@ export default function VerifyInvoicePage({
                                                 {order.order_number}
                                             </h1>
                                             <p className="text-xs text-muted-foreground">
-                                                Checksum MD5 cocok persis dengan data asli di server AI-POS SaaS.
+                                                Checksum MD5 cocok persis dengan data asli di server Inventrack.
                                             </p>
                                         </div>
                                     </div>
@@ -427,7 +427,7 @@ export default function VerifyInvoicePage({
                     )}
 
                     <p className="mt-6 text-center text-[11px] text-muted-foreground">
-                        Sistem Verifikasi Resmi · AI-POS SaaS
+                        Sistem Verifikasi Resmi · Inventrack
                     </p>
                 </main>
             </div>

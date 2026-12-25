@@ -369,7 +369,7 @@
     @endif
 
     <div class="footer">
-        Invoice ini diterbitkan otomatis melalui AI-POS SaaS &middot; Dicetak {{ now()->translatedFormat('d M Y H:i') }}
+        Invoice ini diterbitkan otomatis melalui Inventrack &middot; Dicetak {{ now()->translatedFormat('d M Y H:i') }}
     </div>
 </body>
 </html>

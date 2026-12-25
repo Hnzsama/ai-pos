@@ -68,10 +68,10 @@ export default function Register({ passwordRules }: Props) {
 
     return (
         <>
-            <Head title="Daftar Akun — AI-POS SaaS">
+            <Head title="Daftar Akun — Inventrack">
                 <meta
                     name="description"
-                    content="Daftarkan akun Toko (Tenant) atau Supplier Anda gratis di AI-POS SaaS."
+                    content="Daftarkan akun Toko (Tenant) atau Supplier Anda gratis di Inventrack."
                 />
                 <meta name="robots" content="index, follow" />
             </Head>

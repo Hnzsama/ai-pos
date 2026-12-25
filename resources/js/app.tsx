@@ -10,7 +10,7 @@ import SettingsLayout from '@/layouts/settings/layout';
 import SupplierLayout from '@/layouts/supplier-layout';
 import TenantLayout from '@/layouts/tenant-layout';
 
-const appName = import.meta.env.VITE_APP_NAME || 'AI-POS SaaS';
+const appName = import.meta.env.VITE_APP_NAME || 'Inventrack';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),

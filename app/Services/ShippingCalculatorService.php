@@ -165,7 +165,7 @@ class ShippingCalculatorService
 
             try {
                 $response = Http::timeout(3)
-                    ->withUserAgent('AI-POS-SaaS/1.0')
+                    ->withUserAgent('Inventrack/1.0')
                     ->get($url);
 
                 if (! $response->successful()) {

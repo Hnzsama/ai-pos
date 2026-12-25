@@ -309,7 +309,7 @@ const faqs = [
     },
     {
         q: 'Apakah bisa dipakai langsung dari HP tanpa install aplikasi?',
-        a: 'Bisa. AI-POS SaaS berjalan di browser HP, tablet, maupun desktop dengan tampilan mobile-first yang nyaman dipakai satu tangan.',
+        a: 'Bisa. Inventrack berjalan di browser HP, tablet, maupun desktop dengan tampilan mobile-first yang nyaman dipakai satu tangan.',
     },
     {
         q: 'Bagaimana metode pembayaran langganan paket AI?',
@@ -336,7 +336,7 @@ export default function Welcome({
     const { auth } = usePage<{ auth: { user: User | null } }>().props;
     const siteUrl =
         canonicalUrl || (typeof window !== 'undefined' ? window.location.origin : '');
-    const pageTitle = 'AI-POS SaaS — Kasir POS Toko & Supplier Grosir dengan AI Vision';
+    const pageTitle = 'Inventrack — Kasir POS Toko & Supplier Grosir dengan AI Vision';
     const pageDescription =
         'Satu platform untuk toko retail dan supplier grosir di Indonesia. Kasir POS mobile-first, multi-satuan, scan stok kamera AI, pesanan PO dengan ongkir berbasis jarak, invoice QR, dan pembayaran Midtrans.';
 
@@ -345,7 +345,7 @@ export default function Welcome({
     const softwareSchema = {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: 'AI-POS SaaS',
+        name: 'Inventrack',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web, Android, iOS',
         inLanguage: 'id',
@@ -390,7 +390,7 @@ export default function Welcome({
                 {siteUrl && <link rel="canonical" href={siteUrl} />}
                 <meta property="og:type" content="website" />
                 <meta property="og:locale" content="id_ID" />
-                <meta property="og:site_name" content="AI-POS SaaS" />
+                <meta property="og:site_name" content="Inventrack" />
                 <meta property="og:title" content={pageTitle} />
                 <meta property="og:description" content={pageDescription} />
                 {siteUrl && <meta property="og:url" content={siteUrl} />}
@@ -416,7 +416,7 @@ export default function Welcome({
                             </div>
                             <div className="flex flex-col leading-none">
                                 <span className="whitespace-nowrap text-sm font-bold tracking-tight sm:text-base">
-                                    AI-POS SaaS
+                                    Inventrack
                                 </span>
                                 <span className="hidden text-[10px] text-muted-foreground sm:block">
                                     Smart Retail Platform
@@ -487,7 +487,7 @@ export default function Welcome({
                                             <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                                                 <Store className="size-4" />
                                             </span>
-                                            AI-POS SaaS
+                                            Inventrack
                                         </SheetTitle>
                                     </SheetHeader>
                                     <div className="mt-6 flex flex-col gap-1 px-4">
@@ -630,7 +630,7 @@ export default function Welcome({
                                 </div>
                                 <div className="text-xs leading-tight text-muted-foreground">
                                     <span className="font-semibold text-foreground">1.200+ pemilik toko</span>{' '}
-                                    sudah merapikan stok & laporan bersama AI-POS.
+                                    sudah merapikan stok & laporan bersama Inventrack.
                                 </div>
                             </div>
                         </div>
@@ -1084,13 +1084,13 @@ export default function Welcome({
                                 variant="secondary"
                                 className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
                             >
-                                Mengapa AI-POS?
+                                Mengapa Inventrack?
                             </Badge>
                             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
                                 Cara Lama vs Cara Modern Mengelola Toko
                             </h2>
                             <p className="text-sm text-muted-foreground sm:text-base">
-                                Bandingkan operasional harian toko Anda sebelum dan sesudah beralih ke AI-POS SaaS.
+                                Bandingkan operasional harian toko Anda sebelum dan sesudah beralih ke Inventrack.
                             </p>
                         </div>
 
@@ -1102,12 +1102,12 @@ export default function Welcome({
                                 </div>
                                 <div className="col-span-4 flex items-center gap-2 border-l px-5 py-3.5 text-destructive">
                                     <XCircle className="size-4" />
-                                    Tanpa AI-POS (Manual)
+                                    Tanpa Inventrack (Manual)
                                 </div>
                                 <div className="col-span-5 flex items-center justify-between gap-2 border-l border-primary/20 bg-primary/5 px-5 py-3.5 text-primary">
                                     <span className="flex items-center gap-2">
                                         <CheckCircle2 className="size-4" />
-                                        Dengan AI-POS SaaS
+                                        Dengan Inventrack
                                     </span>
                                     <Badge className="h-5 rounded-md bg-primary px-2 text-[10px] font-semibold text-primary-foreground hover:bg-primary/90">
                                         Direkomendasikan
@@ -1410,7 +1410,7 @@ export default function Welcome({
                                                         )}
                                                     </div>
                                                     <CardDescription className="text-xs leading-relaxed">
-                                                        {plan.description ?? 'Paket langganan AI-POS SaaS.'}
+                                                        {plan.description ?? 'Paket langganan Inventrack.'}
                                                     </CardDescription>
                                                 </CardHeader>
                                                 <CardContent className="flex flex-1 flex-col gap-4 px-5 pb-5">
@@ -1646,7 +1646,7 @@ export default function Welcome({
                                     </div>
                                     <div className="flex flex-col leading-none">
                                         <span className="text-base font-bold tracking-tight">
-                                            AI-POS SaaS
+                                            Inventrack
                                         </span>
                                         <span className="text-[11px] text-muted-foreground">
                                             Smart Retail Platform
@@ -1767,7 +1767,7 @@ export default function Welcome({
                         <Separator className="my-8" />
 
                         <div className="flex flex-col items-center justify-between gap-2 text-xs text-muted-foreground sm:flex-row">
-                            <p>© {new Date().getFullYear()} AI-POS SaaS. Semua hak dilindungi.</p>
+                            <p>© {new Date().getFullYear()} Inventrack. Semua hak dilindungi.</p>
                             <p>Platform Kasir & Inventori UMKM Indonesia</p>
                         </div>
                     </div>

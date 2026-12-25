@@ -318,7 +318,7 @@ export default function SupplierSubscriptionIndex({
                                         ) : null}
                                     </div>
                                     <CardDescription className="text-xs leading-relaxed">
-                                        {plan.description || 'Paket langganan supplier AI-POS.'}
+                                        {plan.description || 'Paket langganan supplier Inventrack.'}
                                     </CardDescription>
                                 </CardHeader>
 

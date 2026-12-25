@@ -258,7 +258,7 @@ export default function PurchaseOrderInvoice({ order, backUrl, pdfUrl }: Props) 
                     )}
 
                     <p className="mt-8 text-center text-[10px] text-muted-foreground">
-                        Invoice ini dibuat otomatis melalui AI-POS SaaS. Terima kasih atas kerja sama Anda.
+                        Invoice ini dibuat otomatis melalui Inventrack. Terima kasih atas kerja sama Anda.
                     </p>
                 </div>
             </div>

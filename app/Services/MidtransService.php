@@ -243,17 +243,17 @@ class MidtransService
             'mandiri_va' => [
                 'payment_type' => 'echannel',
                 'echannel' => [
-                    'bill_info1' => 'Langganan AI-POS',
+                    'bill_info1' => 'Langganan Inventrack',
                     'bill_info2' => $orderId,
                 ],
             ],
             'indomaret' => [
                 'payment_type' => 'cstore',
-                'cstore' => ['store' => 'indomaret', 'message' => 'Langganan AI-POS'],
+                'cstore' => ['store' => 'indomaret', 'message' => 'Langganan Inventrack'],
             ],
             'alfamart' => [
                 'payment_type' => 'cstore',
-                'cstore' => ['store' => 'alfamart', 'message' => 'Langganan AI-POS'],
+                'cstore' => ['store' => 'alfamart', 'message' => 'Langganan Inventrack'],
             ],
             default => [
                 'payment_type' => 'bank_transfer',
