@@ -292,7 +292,7 @@ export default function FaqPage({ canonicalUrl }: { canonicalUrl?: string }) {
                                 <AccordionItem
                                     key={faq.question}
                                     value={`faq-${idx}`}
-                                    className="rounded-2xl border border-border/80 bg-gradient-to-b from-card to-muted/15 px-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all last:border-b hover:border-primary/40 data-[state=open]:border-primary/40 data-[state=open]:shadow-md sm:px-5"
+                                    className="overflow-hidden rounded-2xl border bg-card px-4 transition-colors last:border-b hover:border-primary/40 sm:px-5"
                                 >
                                     <AccordionTrigger className="items-center py-4 text-left hover:no-underline">
                                         <div className="flex flex-1 flex-wrap items-center justify-between gap-2 pr-3 sm:flex-nowrap">
@@ -327,9 +327,9 @@ export default function FaqPage({ canonicalUrl }: { canonicalUrl?: string }) {
                             const Icon = item.icon;
                             return (
                                 <Link key={item.href} href={item.href} className="group block">
-                                    <Card className="h-full gap-0 bg-gradient-to-b from-card to-muted/20 py-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/50 group-hover:shadow-md">
+                                    <Card className="h-full gap-0 bg-card py-0 shadow-none transition-colors group-hover:border-primary/40">
                                         <CardContent className="space-y-2.5 p-5">
-                                            <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-primary/15">
+                                            <div className="flex size-10 items-center justify-center rounded-xl bg-primary/12 text-primary">
                                                 <Icon className="size-4.5" />
                                             </div>
                                             <p className="flex items-center gap-1 text-sm font-semibold group-hover:text-primary">
@@ -348,9 +348,8 @@ export default function FaqPage({ canonicalUrl }: { canonicalUrl?: string }) {
                 </section>
 
                 {/* Bottom CTA */}
-                <Card className="relative gap-0 overflow-hidden border-primary/25 bg-gradient-to-br from-primary/10 via-primary/[0.04] to-card py-0 ring-1 ring-primary/10">
-                    <div className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-primary/15 blur-3xl" />
-                    <CardContent className="relative flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
+                <Card className="gap-0 border-primary/30 bg-primary/5 py-0 shadow-none">
+                    <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
                         <div className="space-y-1">
                             <h2 className="text-lg font-bold">Pertanyaan Anda Belum Terjawab?</h2>
                             <p className="text-sm text-muted-foreground">

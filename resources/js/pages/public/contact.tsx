@@ -187,15 +187,26 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                 <div className="grid gap-6 lg:grid-cols-12">
                     {/* Info Cards */}
                     <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-                        {contactInfo.map((info) => {
+                        {contactInfo.map((info, idx) => {
                             const Icon = info.icon;
+                            const isFeatured = idx === 0;
                             return (
                                 <Card
                                     key={info.key}
-                                    className="group gap-0 overflow-hidden bg-background py-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                                    className={`gap-0 overflow-hidden py-0 shadow-none transition-colors ${
+                                        isFeatured
+                                            ? 'border-primary/35 bg-primary/5 hover:border-primary/60'
+                                            : 'bg-card hover:border-primary/40'
+                                    }`}
                                 >
                                     <CardContent className="flex items-start gap-3.5 p-5">
-                                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
+                                        <div
+                                            className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${
+                                                isFeatured
+                                                    ? 'bg-primary text-primary-foreground shadow-sm'
+                                                    : 'bg-primary/12 text-primary'
+                                            }`}
+                                        >
                                             <Icon className="size-5" />
                                         </div>
                                         <div className="min-w-0 flex-1 space-y-0.5">
@@ -230,10 +241,10 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                     </div>
 
                     {/* Contact Form */}
-                    <Card className="gap-0 overflow-hidden bg-background py-0 lg:col-span-7">
-                        <CardHeader className="border-b bg-muted/40 px-6 py-5">
+                    <Card className="gap-0 overflow-hidden bg-card py-0 shadow-none lg:col-span-7">
+                        <CardHeader className="border-b bg-muted/25 px-6 py-5">
                             <div className="flex items-center gap-3">
-                                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
+                                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary">
                                     <Send className="size-4.5" />
                                 </div>
                                 <div>
@@ -324,9 +335,9 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                             const Icon = item.icon;
                             return (
                                 <Link key={item.href} href={item.href} className="group block">
-                                    <Card className="h-full gap-0 bg-background py-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/50 group-hover:shadow-md">
+                                    <Card className="h-full gap-0 bg-card py-0 shadow-none transition-colors group-hover:border-primary/40">
                                         <CardContent className="space-y-2.5 p-5">
-                                            <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-primary/15">
+                                            <div className="flex size-10 items-center justify-center rounded-xl bg-primary/12 text-primary">
                                                 <Icon className="size-4.5" />
                                             </div>
                                             <p className="flex items-center gap-1 text-sm font-semibold group-hover:text-primary">

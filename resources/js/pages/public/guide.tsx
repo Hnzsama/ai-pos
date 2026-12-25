@@ -894,9 +894,13 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                             {filteredDemoUsers.map((user) => (
                                 <Card
                                     key={user.email}
-                                    className="flex flex-col bg-gradient-to-b from-card via-card to-muted/15 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                                    className={`flex flex-col gap-0 py-0 shadow-none transition-colors ${
+                                        user.role === 'admin'
+                                            ? 'border-primary/35 bg-primary/5 hover:border-primary/60'
+                                            : 'bg-card hover:border-primary/40'
+                                    }`}
                                 >
-                                    <CardHeader className="space-y-2 pb-3">
+                                    <CardHeader className="space-y-2 p-5 pb-3">
                                         <div className="flex items-center justify-between gap-2">
                                             <Badge
                                                 variant={user.role === 'admin' ? 'default' : 'secondary'}
@@ -918,7 +922,7 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                                             {user.note}
                                         </CardDescription>
                                     </CardHeader>
-                                    <CardContent className="mt-auto space-y-2 pt-0">
+                                    <CardContent className="mt-auto space-y-2 px-5 pb-5 pt-0">
                                         <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/40 px-2.5 py-1.5">
                                             <span className="truncate font-mono text-xs">{user.email}</span>
                                             <Button
@@ -1086,7 +1090,7 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                                                             <AccordionItem
                                                                 key={item.href}
                                                                 value={item.href}
-                                                                className="overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-b from-card to-muted/15 px-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all last:border-b hover:border-primary/40 data-[state=open]:border-primary/40 data-[state=open]:shadow-md sm:px-5"
+                                                                className="overflow-hidden rounded-2xl border bg-card px-4 transition-colors last:border-b hover:border-primary/40 sm:px-5"
                                                             >
                                                                 <AccordionTrigger className="py-3.5 hover:no-underline">
                                                                     <div className="flex flex-1 items-center gap-3 pr-2 text-left">
