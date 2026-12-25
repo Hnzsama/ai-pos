@@ -309,66 +309,80 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
             </section>
 
             <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:space-y-14 sm:px-6 sm:py-16">
-                {/* Impact Metrics */}
-                <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-                    {stats.map((item, idx) => {
-                        const Icon = item.icon;
-                        const isFirst = idx === 0;
-                        return (
-                            <Card
-                                key={item.label}
-                                className={`gap-0 py-0 shadow-none transition-colors ${
-                                    isFirst
-                                        ? 'border-primary/35 bg-primary/5 hover:border-primary/60'
-                                        : 'bg-card hover:border-primary/40'
-                                }`}
-                            >
-                                <CardContent className="flex flex-col items-center gap-1.5 p-5 text-center">
-                                    <div
-                                        className={`mb-1 flex size-10 items-center justify-center rounded-xl ${
-                                            isFirst
-                                                ? 'bg-primary text-primary-foreground shadow-sm'
-                                                : 'bg-primary/12 text-primary'
-                                        }`}
-                                    >
-                                        <Icon className="size-4.5" />
+                {/* Unified Impact Metrics Bar */}
+                <section>
+                    <div className="grid grid-cols-2 divide-y overflow-hidden rounded-2xl border bg-card md:grid-cols-4 md:divide-x md:divide-y-0">
+                        {stats.map((item, idx) => {
+                            const Icon = item.icon;
+                            return (
+                                <div
+                                    key={item.label}
+                                    className="flex flex-col items-center justify-center gap-1 p-6 text-center transition-colors hover:bg-primary/[0.03]"
+                                >
+                                    <div className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                                        <Icon
+                                            className={
+                                                idx === 0
+                                                    ? 'size-4 text-primary'
+                                                    : 'size-4 text-muted-foreground/70'
+                                            }
+                                        />
+                                        <span>{item.label}</span>
                                     </div>
-                                    <p className="text-2xl font-bold tracking-tight sm:text-3xl">
+                                    <p
+                                        className={
+                                            idx === 0
+                                                ? 'text-3xl font-bold tracking-tight text-primary tabular-nums sm:text-4xl'
+                                                : 'text-3xl font-bold tracking-tight text-foreground tabular-nums sm:text-4xl'
+                                        }
+                                    >
                                         {item.value}
                                     </p>
-                                    <p className="text-xs text-muted-foreground">{item.label}</p>
-                                </CardContent>
-                            </Card>
-                        );
-                    })}
+                                </div>
+                            );
+                        })}
+                    </div>
                 </section>
 
-                {/* Featured Story */}
+                {/* Featured Case-Study Spotlight */}
                 <section>
-                    <Card className="gap-0 overflow-hidden border-primary/35 bg-primary/5 py-0 shadow-none">
-                        <CardContent className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-                            <div className="space-y-4 lg:col-span-8">
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <Badge className="gap-1 bg-primary text-[11px] text-primary-foreground">
-                                        <Quote className="size-3" />
-                                        Kisah Pilihan
-                                    </Badge>
-                                    <Badge variant="outline" className="gap-1 text-[11px]">
-                                        <BadgeCheck className="size-3 text-primary" />
-                                        Pengguna Terverifikasi • {featuredReview.plan}
-                                    </Badge>
+                    <Card className="gap-0 overflow-hidden rounded-2xl border-primary/30 bg-primary/5 py-0 shadow-none">
+                        <div className="grid lg:grid-cols-12">
+                            <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-8">
+                                <div className="space-y-4">
+                                    <div className="flex flex-wrap items-center justify-between gap-3">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <Badge className="gap-1 rounded-md bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
+                                                <Quote className="size-3" />
+                                                Kisah Pilihan
+                                            </Badge>
+                                            <Badge
+                                                variant="outline"
+                                                className="gap-1 rounded-md bg-background/80 px-2 py-0.5 text-[11px]"
+                                            >
+                                                <BadgeCheck className="size-3 text-primary" />
+                                                {featuredReview.plan}
+                                            </Badge>
+                                        </div>
+                                        <Stars rating={5} size="sm" />
+                                    </div>
+
+                                    <blockquote className="text-base leading-relaxed font-medium text-foreground sm:text-lg lg:text-xl lg:leading-relaxed">
+                                        &ldquo;{featuredReview.quote}&rdquo;
+                                    </blockquote>
                                 </div>
-                                <blockquote className="text-base leading-relaxed font-medium text-foreground sm:text-lg">
-                                    &ldquo;{featuredReview.quote}&rdquo;
-                                </blockquote>
-                                <div className="flex items-center gap-3 pt-1">
+
+                                <div className="flex items-center gap-3 border-t border-primary/15 pt-5">
                                     <Avatar className="size-11 border border-primary/20">
-                                        <AvatarFallback className="bg-primary/10 text-sm font-bold text-primary">
+                                        <AvatarFallback className="bg-primary text-sm font-bold text-primary-foreground">
                                             {featuredReview.initials}
                                         </AvatarFallback>
                                     </Avatar>
                                     <div>
-                                        <p className="text-sm font-semibold">{featuredReview.name}</p>
+                                        <p className="flex items-center gap-1.5 text-sm font-bold">
+                                            {featuredReview.name}
+                                            <BadgeCheck className="size-4 text-primary" />
+                                        </p>
                                         <p className="text-xs text-muted-foreground">
                                             {featuredReview.role} {featuredReview.business} • {featuredReview.city}
                                         </p>
@@ -376,22 +390,22 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-3 gap-2.5 lg:col-span-4 lg:grid-cols-1 lg:gap-3">
+                            <div className="grid grid-cols-3 divide-x border-t border-primary/15 bg-background/70 lg:col-span-4 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:border-t-0 lg:border-l">
                                 {featuredReview.impacts.map((impact) => (
                                     <div
                                         key={impact.label}
-                                        className="rounded-xl border bg-background/80 p-3.5 text-center backdrop-blur-sm lg:flex lg:items-center lg:justify-between lg:text-left"
+                                        className="flex flex-col items-center justify-center px-3 py-5 text-center lg:items-start lg:px-7 lg:py-6 lg:text-left"
                                     >
-                                        <p className="text-[11px] text-muted-foreground sm:text-xs">
-                                            {impact.label}
-                                        </p>
-                                        <p className="mt-0.5 text-sm font-bold text-primary lg:mt-0 lg:text-base">
+                                        <p className="text-xl font-bold tracking-tight text-primary sm:text-2xl">
                                             {impact.value}
+                                        </p>
+                                        <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">
+                                            {impact.label}
                                         </p>
                                     </div>
                                 ))}
                             </div>
-                        </CardContent>
+                        </div>
                     </Card>
                 </section>
 
