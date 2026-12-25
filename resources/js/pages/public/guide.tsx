@@ -1037,7 +1037,7 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                                             <TabsTrigger
                                                 key={role}
                                                 value={role}
-                                                className="h-9 flex-1 gap-1.5 whitespace-nowrap rounded-lg px-3.5 text-xs font-medium sm:flex-none sm:text-sm"
+                                                className="h-full flex-1 gap-1.5 whitespace-nowrap rounded-lg px-3.5 text-xs font-medium sm:flex-none sm:text-sm"
                                             >
                                                 <Icon className="size-4 shrink-0" />
                                                 <span>{meta.label}</span>
