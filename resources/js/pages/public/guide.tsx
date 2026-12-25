@@ -889,79 +889,120 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                             })}
                         </div>
 
-                        {/* Responsive Card Grid (no horizontal scroll!) */}
-                        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-                            {filteredDemoUsers.map((user) => (
-                                <Card
-                                    key={user.email}
-                                    className={`flex flex-col gap-0 py-0 shadow-none transition-colors ${
-                                        user.role === 'admin'
-                                            ? 'border-primary/35 bg-primary/5 hover:border-primary/60'
-                                            : 'bg-card hover:border-primary/40'
-                                    }`}
-                                >
-                                    <CardHeader className="space-y-2 p-5 pb-3">
-                                        <div className="flex items-center justify-between gap-2">
-                                            <Badge
-                                                variant={user.role === 'admin' ? 'default' : 'secondary'}
-                                                className={cn(
-                                                    'text-[11px]',
-                                                    user.role !== 'admin' && 'bg-primary/10 text-primary',
-                                                )}
-                                            >
-                                                {user.roleLabel}
-                                            </Badge>
-                                            <Badge variant="outline" className="truncate text-[10px]">
-                                                {user.plan}
-                                            </Badge>
+                        {/* Responsive Card Grid (matching welcome.tsx card system) */}
+                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            {filteredDemoUsers.map((user) => {
+                                const RoleIcon =
+                                    user.role === 'admin'
+                                        ? ShieldCheck
+                                        : user.role === 'supplier'
+                                          ? Truck
+                                          : Store;
+                                const isAdmin = user.role === 'admin';
+
+                                return (
+                                    <Card
+                                        key={user.email}
+                                        className={`flex flex-col gap-0 overflow-hidden py-0 shadow-none transition-colors ${
+                                            isAdmin
+                                                ? 'border-primary/35 bg-primary/5 hover:border-primary/60'
+                                                : 'bg-card hover:border-primary/40'
+                                        }`}
+                                    >
+                                        <CardHeader className="space-y-3 p-5 pb-3.5">
+                                            <div className="flex items-start justify-between gap-2">
+                                                <div
+                                                    className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
+                                                        isAdmin
+                                                            ? 'bg-primary text-primary-foreground shadow-sm'
+                                                            : 'bg-primary/12 text-primary'
+                                                    }`}
+                                                >
+                                                    <RoleIcon className="size-4.5" />
+                                                </div>
+                                                <div className="flex flex-wrap items-center justify-end gap-1.5">
+                                                    <Badge
+                                                        variant="secondary"
+                                                        className={
+                                                            isAdmin
+                                                                ? 'rounded-md bg-primary/15 px-2 py-0.5 text-[10px] font-semibold text-primary'
+                                                                : 'rounded-md bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary'
+                                                        }
+                                                    >
+                                                        {user.roleLabel}
+                                                    </Badge>
+                                                    <Badge
+                                                        variant="outline"
+                                                        className="rounded-md bg-background/70 px-2 py-0.5 text-[10px]"
+                                                    >
+                                                        {user.plan}
+                                                    </Badge>
+                                                </div>
+                                            </div>
+                                            <div className="space-y-1">
+                                                <CardTitle className="text-sm font-bold leading-snug">
+                                                    {user.name}
+                                                </CardTitle>
+                                                <CardDescription className="line-clamp-2 text-xs leading-relaxed">
+                                                    {user.note}
+                                                </CardDescription>
+                                            </div>
+                                        </CardHeader>
+
+                                        <div className="mt-auto space-y-2 border-t bg-muted/20 p-4">
+                                            <div className="flex items-center justify-between gap-2 rounded-lg border bg-background px-2.5 py-1.5">
+                                                <div className="min-w-0">
+                                                    <p className="text-[10px] font-medium text-muted-foreground">
+                                                        Email Login
+                                                    </p>
+                                                    <p className="truncate font-mono text-xs font-medium text-foreground">
+                                                        {user.email}
+                                                    </p>
+                                                </div>
+                                                <Button
+                                                    type="button"
+                                                    variant="ghost"
+                                                    size="icon"
+                                                    className="size-7 shrink-0 rounded-md"
+                                                    onClick={() => copyText(user.email, `email-${user.email}`, 'Email')}
+                                                    aria-label={`Salin email ${user.email}`}
+                                                >
+                                                    {copiedKey === `email-${user.email}` ? (
+                                                        <Check className="size-3.5 text-primary" />
+                                                    ) : (
+                                                        <Copy className="size-3.5 text-muted-foreground" />
+                                                    )}
+                                                </Button>
+                                            </div>
+
+                                            <div className="flex items-center justify-between gap-2 rounded-lg border bg-background px-2.5 py-1.5">
+                                                <div className="min-w-0">
+                                                    <p className="text-[10px] font-medium text-muted-foreground">
+                                                        Password
+                                                    </p>
+                                                    <p className="font-mono text-xs font-semibold text-foreground">
+                                                        {user.password}
+                                                    </p>
+                                                </div>
+                                                <Button
+                                                    type="button"
+                                                    variant="ghost"
+                                                    size="icon"
+                                                    className="size-7 shrink-0 rounded-md"
+                                                    onClick={() => copyText(user.password, `pass-${user.email}`, 'Password')}
+                                                    aria-label="Salin password"
+                                                >
+                                                    {copiedKey === `pass-${user.email}` ? (
+                                                        <Check className="size-3.5 text-primary" />
+                                                    ) : (
+                                                        <Copy className="size-3.5 text-muted-foreground" />
+                                                    )}
+                                                </Button>
+                                            </div>
                                         </div>
-                                        <CardTitle className="text-sm font-semibold leading-snug">
-                                            {user.name}
-                                        </CardTitle>
-                                        <CardDescription className="line-clamp-2 text-xs leading-relaxed">
-                                            {user.note}
-                                        </CardDescription>
-                                    </CardHeader>
-                                    <CardContent className="mt-auto space-y-2 px-5 pb-5 pt-0">
-                                        <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/40 px-2.5 py-1.5">
-                                            <span className="truncate font-mono text-xs">{user.email}</span>
-                                            <Button
-                                                type="button"
-                                                variant="ghost"
-                                                size="icon"
-                                                className="size-7 shrink-0"
-                                                onClick={() => copyText(user.email, `email-${user.email}`, 'Email')}
-                                                aria-label={`Salin email ${user.email}`}
-                                            >
-                                                {copiedKey === `email-${user.email}` ? (
-                                                    <Check className="size-3.5 text-primary" />
-                                                ) : (
-                                                    <Copy className="size-3.5 text-muted-foreground" />
-                                                )}
-                                            </Button>
-                                        </div>
-                                        <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/40 px-2.5 py-1.5">
-                                            <span className="font-mono text-xs text-muted-foreground">
-                                                Pass: <strong className="text-foreground">{user.password}</strong>
-                                            </span>
-                                            <Button
-                                                type="button"
-                                                variant="ghost"
-                                                size="icon"
-                                                className="size-7 shrink-0"
-                                                onClick={() => copyText(user.password, `pass-${user.email}`, 'Password')}
-                                                aria-label="Salin password"
-                                            >
-                                                {copiedKey === `pass-${user.email}` ? (
-                                                    <Check className="size-3.5 text-primary" />
-                                                ) : (
-                                                    <Copy className="size-3.5 text-muted-foreground" />
-                                                )}
-                                            </Button>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            ))}
+                                    </Card>
+                                );
+                            })}
                         </div>
 
                         <p className="text-xs text-muted-foreground">
