@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /register
+Disallow: /admin/
+Disallow: /tenant/
+Disallow: /settings/
+Disallow: /dashboard
+Disallow: /api/
+Disallow: /webhooks/
