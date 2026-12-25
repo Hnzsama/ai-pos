@@ -76,6 +76,12 @@ Route::get('kontak', function () {
     ]);
 })->name('contact');
 
+Route::get('privasi', function () {
+    return Inertia::render('public/privacy', [
+        'canonicalUrl' => url('/privasi'),
+    ]);
+})->name('privacy');
+
 Route::get('panduan', function () {
     return Inertia::render('public/guide', [
         'canonicalUrl' => url('/panduan'),
@@ -90,6 +96,7 @@ Route::get('sitemap.xml', function () {
         ['loc' => url('/paket'), 'priority' => '0.9', 'changefreq' => 'weekly'],
         ['loc' => url('/faq'), 'priority' => '0.8', 'changefreq' => 'monthly'],
         ['loc' => url('/panduan'), 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => url('/privasi'), 'priority' => '0.5', 'changefreq' => 'yearly'],
         ['loc' => url('/kontak'), 'priority' => '0.8', 'changefreq' => 'monthly'],
         ['loc' => url('/invoice/verify'), 'priority' => '0.7', 'changefreq' => 'monthly'],
         ['loc' => url('/login'), 'priority' => '0.6', 'changefreq' => 'monthly'],
@@ -112,7 +119,7 @@ Route::get('sitemap.xml', function () {
     return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
 })->name('sitemap');
 
-Route::middleware(['auth'])->get('dashboard', function (Request $request) {
+Route::middleware(['auth', 'verified'])->get('dashboard', function (Request $request) {
     if ($request->user()?->isAdmin()) {
         return redirect()->route('admin.dashboard');
     }

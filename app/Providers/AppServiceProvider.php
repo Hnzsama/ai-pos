@@ -4,9 +4,12 @@ namespace App\Providers;
 
 use App\Ai\Contracts\AiClient;
 use App\Ai\LlamafileClient;
+use App\Listeners\SendEmailVerificationNotification;
+use Illuminate\Auth\Events\Registered;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -44,6 +47,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Event::listen(Registered::class, SendEmailVerificationNotification::class);
+
         $this->configureDefaults();
 
         // if (app()->isLocal()) {

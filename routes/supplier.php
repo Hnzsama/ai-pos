@@ -13,7 +13,7 @@ use App\Http\Controllers\Supplier\StoreController;
 use App\Http\Controllers\Supplier\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth', 'role:supplier', 'active.supplier'])
+Route::middleware(['auth', 'verified', 'role:supplier', 'active.supplier'])
     ->prefix('supplier')
     ->name('supplier.')
     ->group(function (): void {

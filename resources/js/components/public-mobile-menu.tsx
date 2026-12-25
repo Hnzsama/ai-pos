@@ -11,6 +11,7 @@ import {
     MessageCircle,
     MessageSquareQuote,
     ReceiptText,
+    ShieldCheck,
     Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -80,6 +81,12 @@ const supportItems: MenuItem[] = [
         description: 'Hubungi tim via WhatsApp',
         href: '/kontak',
         icon: MessageCircle,
+    },
+    {
+        label: 'Kebijakan Privasi',
+        description: 'Cara kami melindungi data Anda',
+        href: '/privasi',
+        icon: ShieldCheck,
     },
     {
         label: 'Verifikasi Invoice',

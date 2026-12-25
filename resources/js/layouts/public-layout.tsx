@@ -16,6 +16,7 @@ const navLinks = [
     { label: 'FAQ', href: '/faq' },
     { label: 'Panduan', href: '/panduan' },
     { label: 'Kontak', href: '/kontak' },
+    { label: 'Privasi', href: '/privasi' },
 ];
 
 export default function PublicLayout({
@@ -154,6 +155,7 @@ export default function PublicLayout({
                                 <li><Link href="/ulasan" className="hover:text-foreground">Ulasan</Link></li>
                                 <li><Link href="/paket" className="hover:text-foreground">Paket &amp; Harga</Link></li>
                                 <li><Link href="/faq" className="hover:text-foreground">FAQ</Link></li>
+                                <li><Link href="/privasi" className="hover:text-foreground">Privasi</Link></li>
                             </ul>
                         </div>
 

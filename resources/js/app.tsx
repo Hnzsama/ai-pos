@@ -13,7 +13,10 @@ import TenantLayout from '@/layouts/tenant-layout';
 const appName = import.meta.env.VITE_APP_NAME || 'Inventrack';
 
 void createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    title: (title) => {
+        if (!title) return appName;
+        return title.toLowerCase().includes(appName.toLowerCase()) ? title : `${title} - ${appName}`;
+    },
     layout: (name) => {
         switch (true) {
             case name === 'welcome' || name.startsWith('public/'):

@@ -17,7 +17,7 @@ use App\Http\Controllers\Tenant\SubscriptionController;
 use App\Http\Controllers\Tenant\SupplierController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth', 'role:tenant', 'active.tenant'])
+Route::middleware(['auth', 'verified', 'role:tenant', 'active.tenant'])
     ->prefix('tenant')
     ->name('tenant.')
     ->group(function (): void {

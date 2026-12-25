@@ -475,6 +475,9 @@ export default function Welcome({
                             <Button asChild variant="ghost" size="sm">
                                 <Link href="/kontak">Kontak</Link>
                             </Button>
+                            <Button asChild variant="ghost" size="sm">
+                                <Link href="/privasi">Privasi</Link>
+                            </Button>
                         </nav>
 
                         <div className="flex items-center gap-1.5 sm:gap-2">
@@ -1692,6 +1695,11 @@ export default function Welcome({
                                     <li>
                                         <Link href="/kontak" className="transition-colors hover:text-foreground">
                                             Kontak
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/privasi" className="transition-colors hover:text-foreground">
+                                            Kebijakan Privasi
                                         </Link>
                                     </li>
                                 </ul>
