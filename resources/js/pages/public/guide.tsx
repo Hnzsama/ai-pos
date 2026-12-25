@@ -727,94 +727,100 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                 {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
             </Head>
 
-            <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:space-y-12 sm:px-6 sm:py-12">
-                    {/* Hero Section */}
-                    <section className="space-y-5">
-                        <Button asChild variant="ghost" size="sm" className="-ml-2 h-8 text-muted-foreground">
-                            <Link href="/">
-                                <ArrowLeft className="mr-1.5 size-3.5" />
-                                Kembali ke Beranda
-                            </Link>
-                        </Button>
+            {/* Hero with grid + glow backdrop */}
+            <section className="relative overflow-hidden border-b bg-background">
+                <div
+                    className="pointer-events-none absolute inset-0 opacity-[0.4] dark:opacity-[0.18]"
+                    style={{
+                        backgroundImage:
+                            'linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)',
+                        backgroundSize: '44px 44px',
+                        maskImage:
+                            'radial-gradient(ellipse 75% 70% at 50% 25%, black 30%, transparent 100%)',
+                    }}
+                />
+                <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-64 max-w-3xl rounded-full bg-primary/10 blur-3xl" />
 
-                        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                            <div className="max-w-2xl space-y-3">
-                                <Badge
-                                    variant="secondary"
-                                    className="gap-1.5 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
+                <div className="relative mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6 sm:py-16">
+                    <div className="mx-auto max-w-3xl space-y-4 text-center">
+                        <Badge
+                            variant="secondary"
+                            className="gap-1.5 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+                        >
+                            <BookOpen className="size-3.5" />
+                            Dokumentasi Publik • 38 Menu Lengkap
+                        </Badge>
+                        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+                            Panduan Penggunaan{' '}
+                            <span className="text-primary">Inventrack</span>
+                        </h1>
+                        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                            Pelajari fungsi setiap menu secara lengkap untuk{' '}
+                            <span className="font-medium text-foreground">Tenant / Toko</span>,{' '}
+                            <span className="font-medium text-foreground">Supplier Grosir</span>, dan{' '}
+                            <span className="font-medium text-foreground">Admin Platform</span>.
+                            Lengkap dengan akun demo siap pakai untuk percobaan.
+                        </p>
+                        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                            <Button asChild size="sm" className="h-10 rounded-xl px-5">
+                                <a href="#panduan-menu">
+                                    Lihat Panduan Menu
+                                    <ArrowRight className="ml-1.5 size-4" />
+                                </a>
+                            </Button>
+                            <Button asChild variant="outline" size="sm" className="h-10 rounded-xl px-5">
+                                <a href="#akun-demo">
+                                    <KeyRound className="mr-1.5 size-4" />
+                                    Akun Demo Siap Pakai
+                                </a>
+                            </Button>
+                        </div>
+                    </div>
+
+                    {/* Role Quick Summary Cards */}
+                    <div className="grid gap-3 sm:grid-cols-3">
+                        {(['tenant', 'supplier', 'admin'] as GuideRole[]).map((role) => {
+                            const meta = roleMeta[role];
+                            const Icon = meta.icon;
+                            const isSelected = activeTab === role;
+                            return (
+                                <Card
+                                    key={role}
+                                    className={cn(
+                                        'cursor-pointer bg-card/95 backdrop-blur-sm transition-all hover:border-primary/50 hover:shadow-sm',
+                                        isSelected && 'border-primary bg-primary/5 ring-1 ring-primary/15',
+                                    )}
+                                    onClick={() => {
+                                        setActiveTab(role);
+                                        document
+                                            .getElementById('panduan-menu')
+                                            ?.scrollIntoView({ behavior: 'smooth' });
+                                    }}
                                 >
-                                    <BookOpen className="size-3.5" />
-                                    Dokumentasi Publik
-                                </Badge>
-                                <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                                    Panduan Penggunaan Inventrack
-                                </h1>
-                                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                                    Pelajari fungsi setiap menu secara lengkap untuk{' '}
-                                    <span className="font-medium text-foreground">Tenant / Toko</span>,{' '}
-                                    <span className="font-medium text-foreground">Supplier Grosir</span>, dan{' '}
-                                    <span className="font-medium text-foreground">Admin Platform</span>.
-                                    Tersedia juga daftar akun demo siap pakai untuk percobaan.
-                                </p>
-                            </div>
-
-                            <div className="flex flex-wrap gap-2">
-                                <Button asChild size="sm" className="h-10 rounded-xl px-4">
-                                    <a href="#panduan-menu">
-                                        Lihat Panduan Menu
-                                        <ArrowRight className="ml-1.5 size-4" />
-                                    </a>
-                                </Button>
-                                <Button asChild variant="outline" size="sm" className="h-10 rounded-xl px-4">
-                                    <a href="#akun-demo">
-                                        <KeyRound className="mr-1.5 size-4" />
-                                        Akun Demo
-                                    </a>
-                                </Button>
-                            </div>
-                        </div>
-
-                        {/* Role Quick Summary Cards */}
-                        <div className="grid gap-3 sm:grid-cols-3">
-                            {(['tenant', 'supplier', 'admin'] as GuideRole[]).map((role) => {
-                                const meta = roleMeta[role];
-                                const Icon = meta.icon;
-                                const isSelected = activeTab === role;
-                                return (
-                                    <Card
-                                        key={role}
-                                        className={cn(
-                                            'cursor-pointer transition-colors hover:border-primary/50',
-                                            isSelected && 'border-primary bg-primary/5',
-                                        )}
-                                        onClick={() => {
-                                            setActiveTab(role);
-                                            document
-                                                .getElementById('panduan-menu')
-                                                ?.scrollIntoView({ behavior: 'smooth' });
-                                        }}
-                                    >
-                                        <CardHeader className="pb-2">
-                                            <div className="flex items-center justify-between gap-2">
-                                                <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                                                    <Icon className="size-4.5" />
-                                                </div>
-                                                <Badge variant="outline" className="text-[11px]">
-                                                    {meta.badge}
-                                                </Badge>
+                                    <CardHeader className="pb-2">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                                <Icon className="size-4.5" />
                                             </div>
-                                            <CardTitle className="pt-2 text-base">{meta.label}</CardTitle>
-                                        </CardHeader>
-                                        <CardContent>
-                                            <p className="text-xs leading-relaxed text-muted-foreground">
-                                                {meta.description}
-                                            </p>
-                                        </CardContent>
-                                    </Card>
-                                );
-                            })}
-                        </div>
-                    </section>
+                                            <Badge variant="outline" className="text-[11px]">
+                                                {meta.badge}
+                                            </Badge>
+                                        </div>
+                                        <CardTitle className="pt-2 text-base">{meta.label}</CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <p className="text-xs leading-relaxed text-muted-foreground">
+                                            {meta.description}
+                                        </p>
+                                    </CardContent>
+                                </Card>
+                            );
+                        })}
+                    </div>
+                </div>
+            </section>
+
+            <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:space-y-14 sm:px-6 sm:py-14">
 
                     <Separator />
 
