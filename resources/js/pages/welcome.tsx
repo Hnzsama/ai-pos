@@ -440,15 +440,17 @@ export default function Welcome({
                 <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
                     <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6">
                         <Link href="/" className="flex shrink-0 items-center gap-2.5">
-                            <div className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm sm:size-9">
-                                <Store className="size-4 sm:size-5" />
-                            </div>
+                            <img
+                                src="/favicon.svg"
+                                alt="Inventrack"
+                                className="size-8 rounded-xl object-cover shadow-sm sm:size-9"
+                            />
                             <div className="flex flex-col leading-none">
                                 <span className="whitespace-nowrap text-sm font-bold tracking-tight sm:text-base">
                                     Inventrack
                                 </span>
                                 <span className="hidden text-[10px] text-muted-foreground sm:block">
-                                    Smart Retail Platform
+                                    Toko &amp; Supplier Platform
                                 </span>
                             </div>
                         </Link>
@@ -513,9 +515,11 @@ export default function Welcome({
                                 <SheetContent side="right" className="w-72">
                                     <SheetHeader className="text-left">
                                         <SheetTitle className="flex items-center gap-2">
-                                            <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                                                <Store className="size-4" />
-                                            </span>
+                                            <img
+                                                src="/favicon.svg"
+                                                alt="Inventrack"
+                                                className="size-7 rounded-lg object-cover"
+                                            />
                                             Inventrack
                                         </SheetTitle>
                                     </SheetHeader>
@@ -1670,15 +1674,17 @@ export default function Welcome({
                         <div className="grid grid-cols-2 gap-8 md:grid-cols-12 md:gap-10">
                             <div className="col-span-2 space-y-4 md:col-span-5">
                                 <Link href="/" className="inline-flex items-center gap-2.5">
-                                    <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
-                                        <Store className="size-4.5" />
-                                    </div>
+                                    <img
+                                        src="/favicon.svg"
+                                        alt="Inventrack"
+                                        className="size-9 rounded-xl object-cover shadow-sm"
+                                    />
                                     <div className="flex flex-col leading-none">
                                         <span className="text-base font-bold tracking-tight">
                                             Inventrack
                                         </span>
                                         <span className="text-[11px] text-muted-foreground">
-                                            Smart Retail Platform
+                                            Toko &amp; Supplier Platform
                                         </span>
                                     </div>
                                 </Link>

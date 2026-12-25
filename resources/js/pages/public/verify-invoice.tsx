@@ -108,9 +108,11 @@ export default function VerifyInvoicePage({
                 <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur-md">
                     <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
                         <Link href="/" className="flex items-center gap-2.5">
-                            <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-                                <Store className="size-4" />
-                            </div>
+                            <img
+                                src="/favicon.svg"
+                                alt="Inventrack"
+                                className="size-8 rounded-lg object-cover shadow-xs"
+                            />
                             <div className="leading-tight">
                                 <p className="text-sm font-bold tracking-tight">Inventrack</p>
                                 <p className="text-[10px] text-muted-foreground">Verifikasi Dokumen</p>

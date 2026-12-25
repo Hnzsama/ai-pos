@@ -186,9 +186,11 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                     )}
                 >
                     <Link href="/admin" className="flex min-w-0 items-center gap-2.5">
-                        <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
-                            <ShieldCheck className="size-4.5" />
-                        </div>
+                        <img
+                            src="/favicon.svg"
+                            alt="Inventrack"
+                            className="size-8 shrink-0 rounded-xl object-cover shadow-xs"
+                        />
                         {!collapsed && (
                             <div className="min-w-0">
                                 <p className="truncate text-sm font-bold leading-tight tracking-tight">
