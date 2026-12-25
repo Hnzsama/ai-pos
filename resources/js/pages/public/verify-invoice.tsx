@@ -9,13 +9,13 @@ import {
     Truck,
 } from 'lucide-react';
 import { useState } from 'react';
-import { ThemeToggle } from '@/components/theme-toggle';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
+import PublicLayout from '@/layouts/public-layout';
 import { formatDate, formatDateTime, formatNumber, formatRupiah } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -92,7 +92,7 @@ export default function VerifyInvoicePage({
     const isPaid = order?.payment_status === 'paid';
 
     return (
-        <>
+        <PublicLayout subtitle="Verifikasi Dokumen">
             <Head title={order ? `Verifikasi ${order.order_number}` : 'Verifikasi Keaslian Invoice'}>
                 <meta
                     name="description"
@@ -103,33 +103,10 @@ export default function VerifyInvoicePage({
                     content={showForm ? 'index, follow' : 'noindex, nofollow'}
                 />
             </Head>
-            <div className="min-h-screen bg-muted/40 text-foreground">
-                {/* Top Brand Bar */}
-                <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur-md">
-                    <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
-                        <Link href="/" className="flex items-center gap-2.5">
-                            <img
-                                src="/favicon.svg"
-                                alt="Inventrack"
-                                className="size-8 rounded-lg object-cover shadow-xs"
-                            />
-                            <div className="leading-tight">
-                                <p className="text-sm font-bold tracking-tight">Inventrack</p>
-                                <p className="text-[10px] text-muted-foreground">Verifikasi Dokumen</p>
-                            </div>
-                        </Link>
-                        <div className="flex items-center gap-1.5">
-                            <ThemeToggle />
-                            <Button asChild variant="outline" size="sm" className="h-8 rounded-lg text-xs">
-                                <Link href="/invoice/verify">Cek Lain</Link>
-                            </Button>
-                        </div>
-                    </div>
-                </header>
 
-                <main className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+            <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
                     {showForm ? (
-                        <Card className="mx-auto max-w-md overflow-hidden rounded-2xl border shadow-sm">
+                        <Card className="mx-auto max-w-md gap-0 overflow-hidden rounded-2xl border bg-card py-0 shadow-none">
                             <div className="h-1.5 bg-primary" />
                             <CardContent className="space-y-5 p-6">
                                 <div className="flex items-start gap-3">
@@ -403,7 +380,7 @@ export default function VerifyInvoicePage({
                             </Card>
                         </div>
                     ) : (
-                        <Card className="mx-auto max-w-md overflow-hidden rounded-2xl border-destructive/40 shadow-sm">
+                        <Card className="mx-auto max-w-md gap-0 overflow-hidden rounded-2xl border-destructive/40 bg-card py-0 shadow-none">
                             <div className="h-1.5 bg-destructive" />
                             <CardContent className="space-y-4 p-6 text-center">
                                 <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-destructive/15 text-destructive">
@@ -431,8 +408,7 @@ export default function VerifyInvoicePage({
                     <p className="mt-6 text-center text-[11px] text-muted-foreground">
                         Sistem Verifikasi Resmi · Inventrack
                     </p>
-                </main>
             </div>
-        </>
+        </PublicLayout>
     );
 }
