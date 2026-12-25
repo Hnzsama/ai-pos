@@ -78,24 +78,28 @@ function getTierIcon(index: number, slug: string) {
 
 const paymentSteps = [
     {
-        step: '1',
+        step: '01',
         title: 'Pilih Paket',
         desc: 'Sesuaikan kuota scan AI dengan volume operasional.',
+        icon: Crown,
     },
     {
-        step: '2',
+        step: '02',
         title: 'Pilih Metode',
         desc: 'QRIS atau Virtual Account dengan biaya admin transparan.',
+        icon: CreditCard,
     },
     {
-        step: '3',
+        step: '03',
         title: 'Bayar di Halaman',
         desc: 'Scan QRIS atau salin VA langsung tanpa redirect.',
+        icon: QrCode,
     },
     {
-        step: '4',
+        step: '04',
         title: 'Aktif Otomatis',
         desc: 'Kuota AI langsung bertambah begitu pembayaran terkonfirmasi.',
+        icon: Sparkles,
     },
 ];
 
@@ -467,20 +471,33 @@ export default function PricingPage({
                             Tanpa pindah ke halaman Midtrans eksternal &amp; tanpa menunggu persetujuan manual.
                         </p>
                     </div>
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                        {paymentSteps.map((s) => (
-                            <Card key={s.step}>
-                                <CardContent className="space-y-2 p-5">
-                                    <span className="inline-flex size-8 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary">
-                                        {s.step}
-                                    </span>
-                                    <p className="text-sm font-semibold">{s.title}</p>
-                                    <p className="text-xs leading-relaxed text-muted-foreground">
-                                        {s.desc}
-                                    </p>
-                                </CardContent>
-                            </Card>
-                        ))}
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {paymentSteps.map((s) => {
+                            const Icon = s.icon;
+                            return (
+                                <Card
+                                    key={s.step}
+                                    className="gap-0 py-0 transition-colors hover:border-primary/40"
+                                >
+                                    <CardContent className="space-y-3 p-5">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                                <Icon className="size-4.5" />
+                                            </div>
+                                            <span className="font-mono text-xs font-semibold text-muted-foreground/70">
+                                                {s.step}
+                                            </span>
+                                        </div>
+                                        <div className="space-y-1">
+                                            <p className="text-sm font-semibold">{s.title}</p>
+                                            <p className="text-xs leading-relaxed text-muted-foreground">
+                                                {s.desc}
+                                            </p>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            );
+                        })}
                     </div>
                 </section>
 

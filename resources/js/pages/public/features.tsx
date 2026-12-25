@@ -78,24 +78,28 @@ const coreFeatures = [
 
 const ecosystemSteps = [
     {
-        step: '1',
+        step: '01',
         title: 'Pesan PO dari Katalog',
         desc: 'Toko memilih produk grosir supplier terdaftar beserta satuan kemasan.',
+        icon: ShoppingCart,
     },
     {
-        step: '2',
+        step: '02',
         title: 'Ongkir Otomatis (OSRM)',
         desc: 'Jarak gudang ke toko dihitung otomatis dari titik koordinat peta.',
+        icon: MapPin,
     },
     {
-        step: '3',
+        step: '03',
         title: 'Cocokkan & Terima Stok',
         desc: 'Saat barang tiba, toko mencocokkan isi per kemasan ke stok toko atau produk baru.',
+        icon: Package,
     },
     {
-        step: '4',
+        step: '04',
         title: 'Invoice QR & Pengeluaran',
         desc: 'Invoice PDF terverifikasi QR terbit & pengeluaran PO tercatat otomatis.',
+        icon: ReceiptText,
     },
 ];
 
@@ -266,20 +270,33 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
                             Pesan stok grosir langsung dari Inventrack hingga otomatis masuk ke pembukuan toko.
                         </p>
                     </div>
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                        {ecosystemSteps.map((s) => (
-                            <Card key={s.step}>
-                                <CardContent className="space-y-2 p-5">
-                                    <span className="inline-flex size-8 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary">
-                                        {s.step}
-                                    </span>
-                                    <p className="text-sm font-semibold">{s.title}</p>
-                                    <p className="text-xs leading-relaxed text-muted-foreground">
-                                        {s.desc}
-                                    </p>
-                                </CardContent>
-                            </Card>
-                        ))}
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {ecosystemSteps.map((s) => {
+                            const Icon = s.icon;
+                            return (
+                                <Card
+                                    key={s.step}
+                                    className="gap-0 py-0 transition-colors hover:border-primary/40"
+                                >
+                                    <CardContent className="space-y-3 p-5">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                                <Icon className="size-4.5" />
+                                            </div>
+                                            <span className="font-mono text-xs font-semibold text-muted-foreground/70">
+                                                {s.step}
+                                            </span>
+                                        </div>
+                                        <div className="space-y-1">
+                                            <p className="text-sm font-semibold">{s.title}</p>
+                                            <p className="text-xs leading-relaxed text-muted-foreground">
+                                                {s.desc}
+                                            </p>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            );
+                        })}
                     </div>
                 </section>
 
