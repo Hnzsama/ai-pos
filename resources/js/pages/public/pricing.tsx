@@ -141,10 +141,10 @@ function PlanGrid({ plans }: { plans: PlanItem[] }) {
                     <Card
                         key={plan.id}
                         className={cn(
-                            'relative flex flex-col transition-all hover:shadow-md',
+                            'group relative flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg',
                             isRecommended
-                                ? 'border-primary bg-gradient-to-b from-primary/[0.06] via-card to-card shadow-md ring-1 ring-primary/20'
-                                : 'hover:border-primary/40',
+                                ? 'border-primary bg-gradient-to-b from-primary/[0.08] via-card to-card shadow-md ring-1 ring-primary/25'
+                                : 'bg-gradient-to-b from-card via-card to-muted/15 hover:border-primary/40',
                         )}
                     >
                         {isRecommended && (
@@ -477,11 +477,11 @@ export default function PricingPage({
                             return (
                                 <Card
                                     key={s.step}
-                                    className="gap-0 py-0 transition-colors hover:border-primary/40"
+                                    className="group relative gap-0 overflow-hidden bg-gradient-to-b from-card to-muted/20 py-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                                 >
                                     <CardContent className="space-y-3 p-5">
                                         <div className="flex items-center justify-between gap-2">
-                                            <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                            <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-primary/15">
                                                 <Icon className="size-4.5" />
                                             </div>
                                             <span className="font-mono text-xs font-semibold text-muted-foreground/70">
@@ -532,8 +532,9 @@ export default function PricingPage({
                 </section>
 
                 {/* Bottom CTA */}
-                <Card className="gap-0 border-primary/20 bg-primary/5 py-0">
-                    <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
+                <Card className="relative gap-0 overflow-hidden border-primary/25 bg-gradient-to-br from-primary/10 via-primary/[0.04] to-card py-0 ring-1 ring-primary/10">
+                    <div className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-primary/15 blur-3xl" />
+                    <CardContent className="relative flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
                         <div className="space-y-1">
                             <h2 className="text-lg font-bold sm:text-xl">
                                 Masih Bingung Memilih Paket yang Tepat?

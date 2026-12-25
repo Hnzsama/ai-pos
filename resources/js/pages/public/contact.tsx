@@ -192,10 +192,10 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                             return (
                                 <Card
                                     key={info.key}
-                                    className="transition-colors hover:border-primary/40"
+                                    className="group gap-0 bg-gradient-to-b from-card to-muted/20 py-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                                 >
                                     <CardContent className="flex items-start gap-3.5 p-5">
-                                        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-primary/15">
                                             <Icon className="size-5" />
                                         </div>
                                         <div className="min-w-0 flex-1 space-y-0.5">
@@ -317,9 +317,9 @@ export default function ContactPage({ canonicalUrl }: { canonicalUrl?: string })
                             const Icon = item.icon;
                             return (
                                 <Link key={item.href} href={item.href} className="group block">
-                                    <Card className="h-full gap-0 py-0 transition-colors group-hover:border-primary/50">
+                                    <Card className="h-full gap-0 bg-gradient-to-b from-card to-muted/20 py-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/50 group-hover:shadow-md">
                                         <CardContent className="space-y-2.5 p-5">
-                                            <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                            <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-primary/15">
                                                 <Icon className="size-4.5" />
                                             </div>
                                             <p className="flex items-center gap-1 text-sm font-semibold group-hover:text-primary">

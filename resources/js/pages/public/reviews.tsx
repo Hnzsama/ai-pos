@@ -315,9 +315,12 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
                     {stats.map((item) => {
                         const Icon = item.icon;
                         return (
-                            <Card key={item.label} className="gap-0 py-0 transition-colors hover:border-primary/40">
+                            <Card
+                                key={item.label}
+                                className="group gap-0 bg-gradient-to-b from-card to-muted/20 py-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                            >
                                 <CardContent className="flex flex-col items-center gap-1.5 p-5 text-center">
-                                    <div className="mb-1 flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                    <div className="mb-1 flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-primary/15">
                                         <Icon className="size-4.5" />
                                     </div>
                                     <p className="text-2xl font-bold tracking-tight sm:text-3xl">
@@ -420,9 +423,10 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
                         {filteredReviews.map((t) => (
                             <Card
                                 key={t.name}
-                                className="flex flex-col transition-all hover:border-primary/40 hover:shadow-sm"
+                                className="group relative flex flex-col overflow-hidden bg-gradient-to-b from-card via-card to-muted/15 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                             >
-                                <CardHeader className="space-y-3 pb-3">
+                                <Quote className="pointer-events-none absolute top-3 right-3 size-12 text-primary/[0.06]" />
+                                <CardHeader className="relative space-y-3 pb-3">
                                     <div className="flex items-center justify-between gap-2">
                                         <Stars rating={t.rating} />
                                         <span className="text-[11px] text-muted-foreground">{t.date}</span>
@@ -471,8 +475,9 @@ export default function ReviewsPage({ canonicalUrl }: { canonicalUrl?: string })
                 </section>
 
                 {/* CTA Card */}
-                <Card className="gap-0 border-primary/20 bg-primary/5 py-0">
-                    <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
+                <Card className="relative gap-0 overflow-hidden border-primary/25 bg-gradient-to-br from-primary/10 via-primary/[0.04] to-card py-0 ring-1 ring-primary/10">
+                    <div className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-primary/15 blur-3xl" />
+                    <CardContent className="relative flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
                         <div className="space-y-1">
                             <h2 className="text-lg font-bold sm:text-xl">
                                 Giliran Usaha Anda Merasakan Kemudahannya

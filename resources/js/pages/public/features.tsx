@@ -230,14 +230,15 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
                             return (
                                 <Card
                                     key={feature.title}
-                                    className="flex flex-col transition-all hover:border-primary/40 hover:shadow-sm"
+                                    className="group relative flex flex-col overflow-hidden bg-gradient-to-b from-card via-card to-muted/20 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                                 >
+                                    <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/35 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                                     <CardHeader className="space-y-3 pb-2">
                                         <div className="flex items-center justify-between gap-2">
-                                            <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                            <div className="flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-primary/15">
                                                 <Icon className="size-5" />
                                             </div>
-                                            <Badge variant="outline" className="text-[11px]">
+                                            <Badge variant="outline" className="bg-background/80 text-[11px]">
                                                 {feature.tag}
                                             </Badge>
                                         </div>
@@ -276,11 +277,11 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
                             return (
                                 <Card
                                     key={s.step}
-                                    className="gap-0 py-0 transition-colors hover:border-primary/40"
+                                    className="group relative gap-0 overflow-hidden bg-gradient-to-b from-card to-muted/20 py-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                                 >
                                     <CardContent className="space-y-3 p-5">
                                         <div className="flex items-center justify-between gap-2">
-                                            <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                            <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-primary/15">
                                                 <Icon className="size-4.5" />
                                             </div>
                                             <span className="font-mono text-xs font-semibold text-muted-foreground/70">
@@ -428,8 +429,9 @@ export default function FeaturesPage({ canonicalUrl }: { canonicalUrl?: string }
                 </section>
 
                 {/* Bottom Trust Strip */}
-                <Card className="gap-0 border-primary/20 bg-primary/5 py-0">
-                    <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
+                <Card className="relative gap-0 overflow-hidden border-primary/25 bg-gradient-to-br from-primary/10 via-primary/[0.04] to-card py-0 ring-1 ring-primary/10">
+                    <div className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-primary/15 blur-3xl" />
+                    <CardContent className="relative flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
                         <div className="space-y-2">
                             <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-primary">
                                 <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5" /> Isolasi Multi-Tenant</span>
