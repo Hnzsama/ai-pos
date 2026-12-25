@@ -2,9 +2,14 @@ User-agent: *
 Allow: /
 Allow: /login
 Allow: /register
+Allow: /invoice/verify$
 Disallow: /admin/
 Disallow: /tenant/
+Disallow: /supplier/
 Disallow: /settings/
 Disallow: /dashboard
 Disallow: /api/
 Disallow: /webhooks/
+Disallow: /invoice/verify/
+
+Sitemap: /sitemap.xml

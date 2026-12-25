@@ -33,6 +33,7 @@ Route::get('/', function () {
 Route::get('sitemap.xml', function () {
     $urls = [
         ['loc' => url('/'), 'priority' => '1.0', 'changefreq' => 'weekly'],
+        ['loc' => url('/invoice/verify'), 'priority' => '0.7', 'changefreq' => 'monthly'],
         ['loc' => url('/login'), 'priority' => '0.6', 'changefreq' => 'monthly'],
         ['loc' => url('/register'), 'priority' => '0.8', 'changefreq' => 'monthly'],
     ];

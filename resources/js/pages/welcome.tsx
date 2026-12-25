@@ -336,9 +336,11 @@ export default function Welcome({
     const { auth } = usePage<{ auth: { user: User | null } }>().props;
     const siteUrl =
         canonicalUrl || (typeof window !== 'undefined' ? window.location.origin : '');
-    const pageTitle = 'AI-POS SaaS — Kasir POS & Stok Kamera AI untuk UMKM';
+    const pageTitle = 'AI-POS SaaS — Kasir POS Toko & Supplier Grosir dengan AI Vision';
     const pageDescription =
-        'Aplikasi kasir POS mobile-first dan pencatatan barang masuk/keluar otomatis dengan AI Camera Recognition. Dilengkapi alert stok kritikal, stok opname, supplier WhatsApp, dan laporan laba rugi.';
+        'Satu platform untuk toko retail dan supplier grosir di Indonesia. Kasir POS mobile-first, multi-satuan, scan stok kamera AI, pesanan PO dengan ongkir berbasis jarak, invoice QR, dan pembayaran Midtrans.';
+
+    const allPlansForSchema = [...resolvedTenantPlans, ...resolvedSupplierPlans];
 
     const softwareSchema = {
         '@context': 'https://schema.org',
@@ -354,7 +356,7 @@ export default function Welcome({
             ratingValue: '4.9',
             reviewCount: '1200',
         },
-        offers: plans.map((plan) => ({
+        offers: allPlansForSchema.map((plan) => ({
             '@type': 'Offer',
             name: plan.name,
             price: String(plan.price),
@@ -382,7 +384,7 @@ export default function Welcome({
                 <meta name="description" content={pageDescription} />
                 <meta
                     name="keywords"
-                    content="kasir pos, aplikasi kasir umkm, pos ai camera, stok barang otomatis, stok opname, laporan laba rugi toko, saas pos indonesia"
+                    content="kasir pos, aplikasi kasir umkm, pos ai camera, supplier grosir, aplikasi distributor, pesanan po b2b, stok barang otomatis, multi satuan, ongkir jarak, stok opname, laporan laba rugi, saas pos indonesia"
                 />
                 <meta name="robots" content="index, follow" />
                 {siteUrl && <link rel="canonical" href={siteUrl} />}

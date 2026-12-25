@@ -93,7 +93,16 @@ export default function VerifyInvoicePage({
 
     return (
         <>
-            <Head title={order ? `Verifikasi ${order.order_number}` : 'Verifikasi Keaslian Invoice'} />
+            <Head title={order ? `Verifikasi ${order.order_number}` : 'Verifikasi Keaslian Invoice'}>
+                <meta
+                    name="description"
+                    content="Cek keaslian invoice pesanan PO antara toko dan supplier grosir di AI-POS SaaS menggunakan nomor pesanan dan kode verifikasi QR."
+                />
+                <meta
+                    name="robots"
+                    content={showForm ? 'index, follow' : 'noindex, nofollow'}
+                />
+            </Head>
             <div className="min-h-screen bg-muted/40 text-foreground">
                 {/* Top Brand Bar */}
                 <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur-md">

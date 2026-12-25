@@ -33,23 +33,23 @@
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-        <meta name="theme-color" content="#0d9488">
+        <meta name="theme-color" content="#ea580c">
 
         @fonts
 
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'AI-POS SaaS') }}</title>
-            <meta name="description" content="Aplikasi kasir POS multi-tenant dan pencatatan stok barang masuk/keluar otomatis dengan AI Camera Recognition untuk UMKM dan toko retail di Indonesia.">
-            <meta name="robots" content="{{ request()->is('/', 'login', 'register') ? 'index, follow' : 'noindex, nofollow' }}">
+            <title>{{ config('app.name', 'AI-POS SaaS') }} — Kasir POS Toko & Supplier Grosir AI</title>
+            <meta name="description" content="Platform kasir POS mobile-first dan ekosistem supplier grosir B2B dengan AI Camera Recognition. Kelola multi-satuan, pesanan PO, ongkir berbasis jarak, verifikasi invoice QR, dan laporan laba rugi.">
+            <meta name="robots" content="{{ request()->is('/', 'login', 'register', 'invoice/verify') ? 'index, follow' : 'noindex, nofollow' }}">
             <link rel="canonical" href="{{ url()->current() }}">
             <meta property="og:site_name" content="{{ config('app.name', 'AI-POS SaaS') }}">
             <meta property="og:locale" content="id_ID">
             <meta property="og:type" content="website">
             <meta property="og:url" content="{{ url()->current() }}">
-            <meta property="og:title" content="{{ config('app.name', 'AI-POS SaaS') }} — Kasir POS & Stok Kamera AI untuk UMKM">
-            <meta property="og:description" content="Kelola kasir POS mobile-first, pencatatan barang masuk & keluar dengan AI Camera Recognition, alert stok kritikal, stok opname, dan laporan laba rugi dalam satu platform.">
+            <meta property="og:title" content="{{ config('app.name', 'AI-POS SaaS') }} — Kasir POS Toko & Supplier Grosir AI">
+            <meta property="og:description" content="Hubungkan kasir POS toko retail dan distributor grosir dalam satu platform. Scan stok kamera AI, multi-satuan, ongkir jarak otomatis, invoice QR, dan pembayaran Midtrans.">
             <meta name="twitter:card" content="summary_large_image">
         </x-inertia::head>
     </head>
