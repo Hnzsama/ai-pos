@@ -678,8 +678,20 @@ const roleMeta: Record<
 
 export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: string }) {
     const [activeTab, setActiveTab] = useState<GuideRole>('tenant');
+    const [demoFilter, setDemoFilter] = useState<'all' | GuideRole>('all');
     const [searchQuery, setSearchQuery] = useState('');
+    const [openItems, setOpenItems] = useState<string[]>([]);
     const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+    const filteredDemoUsers = useMemo(() => {
+        if (demoFilter === 'all') return demoUsers;
+        return demoUsers.filter((u) => u.role === demoFilter);
+    }, [demoFilter]);
+
+    const handleTabChange = (next: GuideRole) => {
+        setActiveTab(next);
+        setOpenItems([]);
+    };
 
     const copyText = async (value: string, key: string, label: string) => {
         try {
@@ -825,22 +837,22 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                     <Separator />
 
                     {/* Demo Accounts Section */}
-                    <section id="akun-demo" className="scroll-mt-20 space-y-4">
-                        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                    <section id="akun-demo" className="scroll-mt-20 space-y-5">
+                        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                             <div className="space-y-1">
                                 <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight sm:text-2xl">
                                     <KeyRound className="size-5 text-primary" />
                                     Contoh Akun Demo Siap Pakai
                                 </h2>
                                 <p className="text-sm text-muted-foreground">
-                                    Semua akun demo menggunakan password default{' '}
+                                    Semua akun demo memakai password default{' '}
                                     <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold text-foreground">
                                         password
                                     </code>
-                                    . Klik ikon salin untuk menyalin email atau password dengan cepat.
+                                    . Klik ikon salin untuk langsung menempelkan di halaman login.
                                 </p>
                             </div>
-                            <Button asChild variant="outline" size="sm" className="h-9 rounded-xl">
+                            <Button asChild variant="outline" size="sm" className="h-9 shrink-0 rounded-xl">
                                 <Link href={login()}>
                                     Buka Halaman Login
                                     <ArrowRight className="ml-1.5 size-3.5" />
@@ -848,59 +860,98 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                             </Button>
                         </div>
 
-                        {/* Mobile Cards */}
-                        <div className="grid gap-3 md:hidden">
-                            {demoUsers.map((user) => (
-                                <Card key={user.email} className="overflow-hidden">
-                                    <CardHeader className="space-y-1 pb-2">
+                        {/* Filter Pills */}
+                        <div className="flex flex-wrap items-center gap-2">
+                            {(
+                                [
+                                    { value: 'all', label: `Semua (${demoUsers.length})` },
+                                    { value: 'tenant', label: 'Tenant Toko' },
+                                    { value: 'supplier', label: 'Supplier Grosir' },
+                                    { value: 'admin', label: 'Admin' },
+                                ] as const
+                            ).map((tab) => {
+                                const active = demoFilter === tab.value;
+                                return (
+                                    <Button
+                                        key={tab.value}
+                                        type="button"
+                                        size="sm"
+                                        variant={active ? 'default' : 'outline'}
+                                        onClick={() => setDemoFilter(tab.value)}
+                                        className={cn(
+                                            'h-8 rounded-full px-3.5 text-xs font-medium',
+                                            !active && 'text-muted-foreground hover:text-foreground',
+                                        )}
+                                    >
+                                        {tab.label}
+                                    </Button>
+                                );
+                            })}
+                        </div>
+
+                        {/* Responsive Card Grid (no horizontal scroll!) */}
+                        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                            {filteredDemoUsers.map((user) => (
+                                <Card
+                                    key={user.email}
+                                    className="flex flex-col transition-colors hover:border-primary/40"
+                                >
+                                    <CardHeader className="space-y-2 pb-3">
                                         <div className="flex items-center justify-between gap-2">
                                             <Badge
                                                 variant={user.role === 'admin' ? 'default' : 'secondary'}
-                                                className="text-[11px]"
+                                                className={cn(
+                                                    'text-[11px]',
+                                                    user.role !== 'admin' && 'bg-primary/10 text-primary',
+                                                )}
                                             >
                                                 {user.roleLabel}
                                             </Badge>
-                                            <Badge variant="outline" className="text-[11px]">
+                                            <Badge variant="outline" className="truncate text-[10px]">
                                                 {user.plan}
                                             </Badge>
                                         </div>
-                                        <CardTitle className="text-sm">{user.name}</CardTitle>
-                                        <CardDescription className="text-xs leading-relaxed">
+                                        <CardTitle className="text-sm font-semibold leading-snug">
+                                            {user.name}
+                                        </CardTitle>
+                                        <CardDescription className="line-clamp-2 text-xs leading-relaxed">
                                             {user.note}
                                         </CardDescription>
                                     </CardHeader>
-                                    <CardContent className="space-y-2 pt-0">
-                                        <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/40 px-3 py-2">
+                                    <CardContent className="mt-auto space-y-2 pt-0">
+                                        <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/40 px-2.5 py-1.5">
                                             <span className="truncate font-mono text-xs">{user.email}</span>
                                             <Button
+                                                type="button"
                                                 variant="ghost"
                                                 size="icon"
-                                                className="size-8 shrink-0"
-                                                onClick={() => copyText(user.email, `m-email-${user.email}`, 'Email')}
+                                                className="size-7 shrink-0"
+                                                onClick={() => copyText(user.email, `email-${user.email}`, 'Email')}
                                                 aria-label={`Salin email ${user.email}`}
                                             >
-                                                {copiedKey === `m-email-${user.email}` ? (
+                                                {copiedKey === `email-${user.email}` ? (
                                                     <Check className="size-3.5 text-primary" />
                                                 ) : (
-                                                    <Copy className="size-3.5" />
+                                                    <Copy className="size-3.5 text-muted-foreground" />
                                                 )}
                                             </Button>
                                         </div>
-                                        <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/40 px-3 py-2">
+                                        <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/40 px-2.5 py-1.5">
                                             <span className="font-mono text-xs text-muted-foreground">
                                                 Pass: <strong className="text-foreground">{user.password}</strong>
                                             </span>
                                             <Button
+                                                type="button"
                                                 variant="ghost"
                                                 size="icon"
-                                                className="size-8 shrink-0"
-                                                onClick={() => copyText(user.password, `m-pass-${user.email}`, 'Password')}
+                                                className="size-7 shrink-0"
+                                                onClick={() => copyText(user.password, `pass-${user.email}`, 'Password')}
                                                 aria-label="Salin password"
                                             >
-                                                {copiedKey === `m-pass-${user.email}` ? (
+                                                {copiedKey === `pass-${user.email}` ? (
                                                     <Check className="size-3.5 text-primary" />
                                                 ) : (
-                                                    <Copy className="size-3.5" />
+                                                    <Copy className="size-3.5 text-muted-foreground" />
                                                 )}
                                             </Button>
                                         </div>
@@ -908,84 +959,6 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                                 </Card>
                             ))}
                         </div>
-
-                        {/* Desktop Table */}
-                        <Card className="hidden overflow-hidden md:block">
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[130px]">Peran</TableHead>
-                                        <TableHead>Nama &amp; Keterangan</TableHead>
-                                        <TableHead>Email Login</TableHead>
-                                        <TableHead className="w-[130px]">Password</TableHead>
-                                        <TableHead className="w-[150px]">Paket / Jenis</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {demoUsers.map((user) => (
-                                        <TableRow key={user.email}>
-                                            <TableCell>
-                                                <Badge
-                                                    variant={user.role === 'admin' ? 'default' : 'secondary'}
-                                                    className="whitespace-nowrap text-[11px]"
-                                                >
-                                                    {user.roleLabel}
-                                                </Badge>
-                                            </TableCell>
-                                            <TableCell>
-                                                <p className="text-sm font-medium">{user.name}</p>
-                                                <p className="text-xs text-muted-foreground">{user.note}</p>
-                                            </TableCell>
-                                            <TableCell>
-                                                <div className="flex items-center gap-1.5">
-                                                    <code className="rounded bg-muted px-2 py-1 font-mono text-xs">
-                                                        {user.email}
-                                                    </code>
-                                                    <Button
-                                                        variant="ghost"
-                                                        size="icon"
-                                                        className="size-7"
-                                                        onClick={() => copyText(user.email, `email-${user.email}`, 'Email')}
-                                                        aria-label={`Salin email ${user.email}`}
-                                                    >
-                                                        {copiedKey === `email-${user.email}` ? (
-                                                            <Check className="size-3.5 text-primary" />
-                                                        ) : (
-                                                            <Copy className="size-3.5" />
-                                                        )}
-                                                    </Button>
-                                                </div>
-                                            </TableCell>
-                                            <TableCell>
-                                                <div className="flex items-center gap-1.5">
-                                                    <code className="rounded bg-muted px-2 py-1 font-mono text-xs">
-                                                        {user.password}
-                                                    </code>
-                                                    <Button
-                                                        variant="ghost"
-                                                        size="icon"
-                                                        className="size-7"
-                                                        onClick={() => copyText(user.password, `pass-${user.email}`, 'Password')}
-                                                        aria-label="Salin password"
-                                                    >
-                                                        {copiedKey === `pass-${user.email}` ? (
-                                                            <Check className="size-3.5 text-primary" />
-                                                        ) : (
-                                                            <Copy className="size-3.5" />
-                                                        )}
-                                                    </Button>
-                                                </div>
-                                            </TableCell>
-                                            <TableCell>
-                                                <Badge variant="outline" className="whitespace-nowrap text-[11px]">
-                                                    {user.plan}
-                                                </Badge>
-                                            </TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </Card>
 
                         <p className="text-xs text-muted-foreground">
                             Catatan: Selain akun supplier 1–5 di atas, data seed juga menyediakan{' '}
@@ -1006,53 +979,76 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                                     Panduan Lengkap Per Menu
                                 </h2>
                                 <p className="text-sm text-muted-foreground">
-                                    Pilih peran di bawah untuk membaca langkah penggunaan setiap menu sesuai urutan sidebar.
+                                    Pilih peran di bawah, lalu klik menu untuk melihat langkah penggunaan &amp; tipsnya.
                                 </p>
                             </div>
 
-                            <div className="relative w-full sm:w-72">
-                                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                                <Input
-                                    value={searchQuery}
-                                    onChange={(e) => setSearchQuery(e.target.value)}
-                                    placeholder="Cari menu, fitur, atau rute..."
-                                    className="h-10 rounded-xl pr-9 pl-9"
-                                />
-                                {searchQuery && (
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        className="absolute top-1/2 right-1 size-8 -translate-y-1/2"
-                                        onClick={() => setSearchQuery('')}
-                                        aria-label="Hapus pencarian"
-                                    >
-                                        <X className="size-3.5" />
-                                    </Button>
-                                )}
+                            <div className="flex flex-wrap items-center gap-2">
+                                <div className="relative w-full sm:w-64">
+                                    <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                                    <Input
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                        placeholder="Cari menu, fitur, atau rute..."
+                                        className="h-9 rounded-xl pr-9 pl-9 text-sm"
+                                    />
+                                    {searchQuery && (
+                                        <Button
+                                            type="button"
+                                            variant="ghost"
+                                            size="icon"
+                                            className="absolute top-1/2 right-1 size-7 -translate-y-1/2"
+                                            onClick={() => setSearchQuery('')}
+                                            aria-label="Hapus pencarian"
+                                        >
+                                            <X className="size-3.5" />
+                                        </Button>
+                                    )}
+                                </div>
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    className="h-9 shrink-0 rounded-xl text-xs"
+                                    onClick={() => {
+                                        if (openItems.length > 0) {
+                                            setOpenItems([]);
+                                        } else {
+                                            setOpenItems(filteredGuides.map((i) => i.href));
+                                        }
+                                    }}
+                                >
+                                    {openItems.length > 0 ? 'Tutup Semua' : 'Buka Semua'}
+                                </Button>
                             </div>
                         </div>
 
                         <Tabs
                             value={activeTab}
-                            onValueChange={(value) => setActiveTab(value as GuideRole)}
-                            className="space-y-5"
+                            onValueChange={(value) => handleTabChange(value as GuideRole)}
+                            className="space-y-6"
                         >
-                            <TabsList className="grid h-auto w-full grid-cols-3 rounded-xl p-1 sm:inline-flex sm:w-auto">
-                                {(['tenant', 'supplier', 'admin'] as GuideRole[]).map((role) => {
-                                    const meta = roleMeta[role];
-                                    const Icon = meta.icon;
-                                    return (
-                                        <TabsTrigger
-                                            key={role}
-                                            value={role}
-                                            className="min-h-10 gap-1.5 rounded-lg px-3 text-xs sm:px-4 sm:text-sm"
-                                        >
-                                            <Icon className="size-4 shrink-0" />
-                                            <span className="truncate">{meta.label}</span>
-                                        </TabsTrigger>
-                                    );
-                                })}
-                            </TabsList>
+                            <div className="overflow-x-auto">
+                                <TabsList className="inline-flex h-11 w-full rounded-xl p-1 sm:w-fit">
+                                    {(['tenant', 'supplier', 'admin'] as GuideRole[]).map((role) => {
+                                        const meta = roleMeta[role];
+                                        const Icon = meta.icon;
+                                        return (
+                                            <TabsTrigger
+                                                key={role}
+                                                value={role}
+                                                className="h-9 flex-1 gap-1.5 whitespace-nowrap rounded-lg px-3.5 text-xs font-medium sm:flex-none sm:text-sm"
+                                            >
+                                                <Icon className="size-4 shrink-0" />
+                                                <span>{meta.label}</span>
+                                                <span className="hidden rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground sm:inline">
+                                                    {guidesByRole[role].length}
+                                                </span>
+                                            </TabsTrigger>
+                                        );
+                                    })}
+                                </TabsList>
+                            </div>
 
                             {(['tenant', 'supplier', 'admin'] as GuideRole[]).map((role) => (
                                 <TabsContent key={role} value={role} className="space-y-6">
@@ -1071,8 +1067,8 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                                     ) : (
                                         groupedGuides.map(([groupLabel, items]) => (
                                             <div key={groupLabel} className="space-y-3">
-                                                <div className="flex items-center gap-2">
-                                                    <Badge variant="outline" className="text-[11px] font-semibold uppercase tracking-wide">
+                                                <div className="flex items-center gap-2.5">
+                                                    <Badge variant="outline" className="text-[11px] font-semibold tracking-wide uppercase">
                                                         {groupLabel}
                                                     </Badge>
                                                     <Separator className="flex-1" />
@@ -1080,8 +1076,9 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
 
                                                 <Accordion
                                                     type="multiple"
-                                                    defaultValue={items.map((item) => item.href)}
-                                                    className="space-y-3"
+                                                    value={openItems}
+                                                    onValueChange={setOpenItems}
+                                                    className="space-y-2.5"
                                                 >
                                                     {items.map((item) => {
                                                         const Icon = item.icon;
@@ -1089,10 +1086,10 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                                                             <AccordionItem
                                                                 key={item.href}
                                                                 value={item.href}
-                                                                className="overflow-hidden rounded-xl border bg-card px-4 sm:px-5"
+                                                                className="overflow-hidden rounded-xl border bg-card px-4 transition-colors hover:border-primary/40 sm:px-5"
                                                             >
-                                                                <AccordionTrigger className="py-4 hover:no-underline">
-                                                                    <div className="flex flex-1 flex-wrap items-center gap-3 pr-2 text-left">
+                                                                <AccordionTrigger className="py-3.5 hover:no-underline">
+                                                                    <div className="flex flex-1 items-center gap-3 pr-2 text-left">
                                                                         <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                                                                             <Icon className="size-4.5" />
                                                                         </div>
@@ -1105,7 +1102,7 @@ export default function PublicGuidePage({ canonicalUrl }: { canonicalUrl?: strin
                                                                                     {item.href}
                                                                                 </code>
                                                                             </div>
-                                                                            <p className="mt-0.5 line-clamp-2 text-xs font-normal text-muted-foreground sm:text-sm">
+                                                                            <p className="mt-0.5 line-clamp-1 text-xs font-normal text-muted-foreground sm:text-sm">
                                                                                 {item.summary}
                                                                             </p>
                                                                         </div>
